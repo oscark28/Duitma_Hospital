@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VALE · Hospital Regional de Duitama</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:        #0A1F14;
+  --ink2:       #2B4D38;
+  --ink3:       #5C7D6A;
+  --ink4:       #9DBFAD;
+  --paper:      #F5F7F3;
+  --paper2:     #FFFFFF;
+  --card-b:     rgba(10,31,20,0.07);
+  --sidebar-bg: #0D2118;
+  --sidebar2:   #142C1E;
+  --emerald:    #00A87A;
+  --emerald-d:  #007A58;
+  --emerald-bg: rgba(0,168,122,0.10);
+  --gold:       #D4900A;
+  --gold-l:     #F0B429;
+  --gold-bg:    rgba(212,144,10,0.10);
+  --rose:       #E8455A;
+  --rose-bg:    rgba(232,69,90,0.09);
+  --amber:      #E07B2A;
+  --amber-bg:   rgba(224,123,42,0.10);
+  --violet:     #7C5CBF;
+  --violet-bg:  rgba(124,92,191,0.10);
+  --r:          14px;
+  --r2:         20px;
+  --sh:         0 2px 16px rgba(10,31,20,0.07);
+  --sh2:        0 8px 32px rgba(10,31,20,0.12);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:15px}
+
+body{
+  font-family:'Syne',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  display:flex;height:100vh;overflow:hidden;
+}
+
+/* ─── SIDEBAR ─────────────────────────────── */
+.sb{
+  width:252px;min-width:252px;
+  background:var(--sidebar-bg);
+  display:flex;flex-direction:column;
+  position:relative;z-index:20;
+  border-right:1px solid rgba(0,168,122,0.08);
+}
+.sb::after{
+  content:'';position:absolute;
+  bottom:-60px;right:-60px;
+  width:220px;height:220px;
+  background:radial-gradient(circle,rgba(0,168,122,0.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.sb-logo{
+  padding:26px 22px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.vale-mark{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--emerald),var(--emerald-d));
+  padding:7px 14px;border-radius:10px;margin-bottom:10px;
+  box-shadow:0 4px 14px rgba(0,168,122,0.30);
+}
+.vale-mark span{
+  color:#fff;font-size:20px;font-weight:800;letter-spacing:3px;
+}
+.sb-hospital{color:rgba(255,255,255,0.80);font-size:13.5px;font-weight:600;line-height:1.4}
+.sb-sub{color:var(--ink4);font-size:11.5px;margin-top:2px}
+
+.sb-live{
+  display:flex;align-items:center;gap:9px;
+  padding:10px 22px;
+  background:rgba(0,168,122,0.07);
+  border-bottom:1px solid rgba(0,168,122,0.07);
+}
+.live-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--emerald);flex-shrink:0;
+  box-shadow:0 0 0 0 rgba(0,168,122,0.5);
+  animation:livepulse 2.2s infinite;
+}
+@keyframes livepulse{
+  0%{box-shadow:0 0 0 0 rgba(0,168,122,0.5)}
+  70%{box-shadow:0 0 0 9px rgba(0,168,122,0)}
+  100%{box-shadow:0 0 0 0 rgba(0,168,122,0)}
+}
+.live-txt{font-size:11px;font-weight:700;letter-spacing:0.8px;color:var(--emerald);text-transform:uppercase}
+
+.sb-nav{padding:18px 14px;flex:1;overflow-y:auto}
+.sb-nav::-webkit-scrollbar{display:none}
+.sb-sec{
+  font-size:10px;font-weight:700;letter-spacing:1.8px;
+  color:var(--ink3);text-transform:uppercase;
+  padding:10px 8px 5px;
+}
+.sb-item{
+  display:flex;align-items:center;gap:11px;
+  padding:12px 14px;margin-bottom:2px;border-radius:10px;
+  cursor:pointer;color:rgba(255,255,255,0.42);
+  font-size:14px;font-weight:500;
+  transition:all 0.22s;position:relative;
+}
+.sb-item:hover{color:rgba(255,255,255,0.80);background:rgba(255,255,255,0.04)}
+.sb-item.on{
+  background:rgba(0,168,122,0.14);color:#fff;font-weight:700;
+}
+.sb-item.on::before{
+  content:'';position:absolute;left:0;top:20%;bottom:20%;
+  width:3px;border-radius:0 3px 3px 0;
+  background:var(--emerald);
+}
+.sb-ico{font-size:17px;width:22px;text-align:center;flex-shrink:0}
+.sb-badge{
+  margin-left:auto;font-size:10.5px;font-weight:700;
+  padding:2px 8px;border-radius:20px;
+}
+.sb-badge.r{background:var(--rose-bg);color:var(--rose)}
+.sb-badge.a{background:var(--amber-bg);color:var(--amber)}
+.sb-badge.g{background:var(--emerald-bg);color:var(--emerald)}
+
+.sb-clock{
+  padding:16px 22px;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.clock-time{
+  font-family:'DM Mono',monospace;font-size:24px;
+  color:rgba(255,255,255,0.88);letter-spacing:2px;font-weight:500;
+}
+.clock-date{font-size:11.5px;color:var(--ink3);margin-top:3px}
+
+/* ─── MAIN ────────────────────────────────── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+
+.topbar{
+  background:rgba(245,247,243,0.96);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--card-b);
+  padding:0 36px;height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:10;
+}
+.top-left{display:flex;align-items:center;gap:12px}
+.top-icon{font-size:22px}
+.top-title{font-size:19px;font-weight:700;color:var(--ink)}
+.top-right{display:flex;align-items:center;gap:14px}
+.top-chip{
+  display:flex;align-items:center;gap:7px;
+  padding:7px 14px;border-radius:20px;
+  font-size:12.5px;font-weight:600;cursor:default;
+}
+.chip-green{background:var(--emerald-bg);color:var(--emerald);border:1px solid rgba(0,168,122,0.18)}
+.chip-amber{background:var(--amber-bg);color:var(--amber);border:1px solid rgba(224,123,42,0.18)}
+.chip-rose{background:var(--rose-bg);color:var(--rose);border:1px solid rgba(232,69,90,0.18)}
+.notif{
+  width:40px;height:40px;border-radius:10px;cursor:pointer;
+  background:var(--paper2);border:1px solid var(--card-b);
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+  position:relative;transition:all 0.2s;
+}
+.notif:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.ndot{
+  position:absolute;top:7px;right:7px;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--rose);border:2px solid var(--paper);
+}
+
+/* ─── CONTENT ─────────────────────────────── */
+.content{flex:1;overflow-y:auto;padding:28px 36px}
+.content::-webkit-scrollbar{width:4px}
+.content::-webkit-scrollbar-thumb{background:var(--card-b);border-radius:2px}
+
+.pane{display:none;animation:fadein 0.32s ease both}
+.pane.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ─── LAYOUT GRIDS ────────────────────────── */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:22px}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:18px;margin-bottom:22px}
+.mb{margin-bottom:22px}
+
+/* ─── CARD ────────────────────────────────── */
+.card{
+  background:var(--paper2);
+  border:1px solid var(--card-b);
+  border-radius:var(--r2);padding:24px;
+  box-shadow:var(--sh);
+  position:relative;overflow:hidden;
+  transition:box-shadow 0.25s,transform 0.25s;
+}
+.card:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+.card-h{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.card-t{
+  font-size:13px;font-weight:700;letter-spacing:0.6px;
+  text-transform:uppercase;color:var(--ink2);
+  display:flex;align-items:center;gap:8px;
+}
+
+/* ─── KPI ─────────────────────────────────── */
+.kpi{
+  background:var(--paper2);border:1px solid var(--card-b);
+  border-radius:var(--r2);padding:22px 24px;
+  box-shadow:var(--sh);transition:all 0.28s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.kpi:hover{box-shadow:var(--sh2);transform:translateY(-3px)}
+.kpi-glow{
+  position:absolute;top:-30px;right:-30px;
+  width:120px;height:120px;border-radius:50%;
+  opacity:0.07;pointer-events:none;
+}
+.kpi-l{
+  font-size:11.5px;font-weight:700;letter-spacing:0.9px;
+  text-transform:uppercase;color:var(--ink3);margin-bottom:10px;
+}
+.kpi-v{
+  font-family:'DM Mono',monospace;font-size:36px;
+  font-weight:500;line-height:1;margin-bottom:10px;
+  letter-spacing:-1px;
+}
+.kpi-s{font-size:13px;display:flex;align-items:center;gap:6px;color:var(--ink3)}
+.ktag{
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;
+  display:inline-flex;align-items:center;gap:3px;
+}
+
+/* ─── BADGE ───────────────────────────────── */
+.b{font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.bg{background:var(--emerald-bg);color:var(--emerald)}
+.br{background:var(--rose-bg);color:var(--rose)}
+.ba{background:var(--amber-bg);color:var(--amber)}
+.bv{background:var(--violet-bg);color:var(--violet)}
+.bd{background:var(--gold-bg);color:var(--gold)}
+
+/* ─── TABLE ───────────────────────────────── */
+.tbl{width:100%;border-collapse:collapse;margin-top:4px}
+.tbl th{
+  text-align:left;padding:10px 14px;
+  background:var(--paper);color:var(--ink3);
+  font-size:11.5px;font-weight:700;letter-spacing:0.7px;
+  text-transform:uppercase;border-bottom:1px solid var(--card-b);
+}
+.tbl td{
+  padding:14px 14px;font-size:14px;
+  border-bottom:1px solid rgba(10,31,20,0.045);
+  vertical-align:middle;
+}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover td{background:rgba(0,168,122,0.025)}
+
+/* ─── PROGRESS ────────────────────────────── */
+.pr{height:6px;background:var(--paper);border-radius:10px;overflow:hidden;margin-top:7px}
+.pf{height:100%;border-radius:10px;transition:width 1.4s cubic-bezier(.25,1,.5,1)}
+
+/* ─── ALERT BOX ───────────────────────────── */
+.abox{
+  padding:14px 16px;border-radius:13px;
+  display:flex;gap:12px;align-items:flex-start;
+  border:1px solid;margin-bottom:12px;
+}
+.abox:last-child{margin-bottom:0}
+.abox.r{background:var(--rose-bg);border-color:rgba(232,69,90,0.18)}
+.abox.a{background:var(--amber-bg);border-color:rgba(224,123,42,0.18)}
+.abox.g{background:var(--emerald-bg);border-color:rgba(0,168,122,0.18)}
+.abox.d{background:var(--gold-bg);border-color:rgba(212,144,10,0.18)}
+.abox-ico{font-size:19px;flex-shrink:0;margin-top:1px}
+.abox-t{font-size:14px;font-weight:700;margin-bottom:3px}
+.abox-s{font-size:12.5px;color:var(--ink2);line-height:1.5}
+
+/* ─── BAR CHART ───────────────────────────── */
+.bars{display:flex;align-items:flex-end;gap:4px;height:56px;padding:4px 0}
+.bar{
+  flex:1;border-radius:4px 4px 0 0;
+  background:var(--emerald);opacity:0.45;
+  transition:opacity 0.2s;cursor:default;
+  animation:bargrow 1s ease backwards;
+}
+.bar:hover{opacity:1}
+.bar.hi{opacity:0.9;background:var(--emerald)}
+@keyframes bargrow{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1)}}
+
+/* ─── FLOW ─────────────────────────────────── */
+.flow{display:flex;align-items:center;gap:0;overflow-x:auto;padding:18px 0}
+.fstep{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:110px;padding:0 8px}
+.ficon{
+  width:54px;height:54px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:9px;
+  transition:transform 0.25s;
+}
+.ficon:hover{transform:scale(1.1) rotate(-3deg)}
+.flabel{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.3}
+.fsub{font-size:11px;color:var(--ink3);margin-top:3px}
+.farrow{font-size:22px;color:var(--ink4);flex-shrink:0;margin:0 4px;transform:translateY(-14px)}
+.fbranch{display:flex;flex-direction:column;gap:8px;min-width:150px}
+.fbi{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:10px;font-size:12px;font-weight:700}
+
+/* ─── WEEK CALENDAR ───────────────────────── */
+.wk{display:grid;grid-template-columns:72px repeat(5,1fr);gap:1px;background:var(--card-b);border-radius:14px;overflow:hidden}
+.wk-head{background:var(--sidebar2);color:rgba(255,255,255,0.65);padding:10px;font-size:11.5px;font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:0.5px}
+.wk-t{background:var(--paper);color:var(--ink3);padding:8px;font-size:11px;font-family:'DM Mono',monospace;text-align:right}
+.wk-c{background:var(--paper2);padding:4px;min-height:50px;transition:background 0.15s}
+.wk-c:hover{background:rgba(0,168,122,0.03)}
+.ev{padding:4px 8px;border-radius:6px;margin:2px 0;font-size:11px;font-weight:700;cursor:pointer;transition:transform 0.15s;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ev:hover{transform:scale(1.02)}
+.ev.con{background:rgba(0,168,122,0.13);color:#005C42;border-left:3px solid var(--emerald)}
+.ev.can{background:var(--rose-bg);color:#8B0020;border-left:3px solid var(--rose);text-decoration:line-through}
+.ev.rep{background:var(--amber-bg);color:#7A3800;border-left:3px solid var(--amber)}
+.ev.pen{background:var(--violet-bg);color:#3D1F8A;border-left:3px solid var(--violet)}
+
+/* ─── SECTION HEADING ─────────────────────── */
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.st{font-size:16px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:9px}
+.sa{
+  font-size:12.5px;font-weight:700;color:var(--emerald);
+  background:var(--emerald-bg);border:1px solid rgba(0,168,122,0.18);
+  padding:7px 16px;border-radius:9px;cursor:pointer;transition:all 0.2s;
+}
+.sa:hover{background:var(--emerald);color:#fff}
+
+/* ─── BILLING STEPS ───────────────────────── */
+.bsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--card-b);border-radius:14px;overflow:hidden;margin-bottom:18px}
+.bstep{background:var(--paper2);padding:18px;text-align:center}
+.bstep-n{font-family:'DM Mono',monospace;font-size:32px;font-weight:500;color:var(--emerald);line-height:1}
+.bstep-l{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--ink3);margin-top:5px}
+.bstep-s{font-size:12.5px;font-weight:600;margin-top:8px}
+
+/* ─── BED MAP ─────────────────────────────── */
+.beds{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;padding:8px 0}
+.bed{text-align:center;padding:10px 4px;border-radius:10px;border:1px solid}
+.bed-n{font-size:11px;font-weight:700;line-height:1}
+.bed-s{font-size:10px;color:var(--ink3);margin-top:3px}
+
+/* ─── CHAT ─────────────────────────────────── */
+.chatbox{
+  position:fixed;bottom:28px;right:28px;
+  width:430px;height:610px;
+  background:var(--paper2);
+  border-radius:24px;
+  box-shadow:0 24px 72px rgba(10,31,20,0.22);
+  display:flex;flex-direction:column;
+  transform:scale(0.85) translateY(50px);
+  transform-origin:bottom right;
+  opacity:0;pointer-events:none;
+  transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  z-index:300;overflow:hidden;
+  border:1px solid var(--card-b);
+}
+.chatbox.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.chat-h{
+  background:linear-gradient(135deg,var(--sidebar-bg),#1a3d28);
+  padding:18px 20px;display:flex;align-items:center;gap:12px;
+}
+.chat-av{
+  width:42px;height:42px;border-radius:13px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--emerald),var(--emerald-d));
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  box-shadow:0 4px 12px rgba(0,168,122,0.35);
+}
+.chat-nm{color:#fff;font-weight:700;font-size:15px}
+.chat-st{color:rgba(255,255,255,0.55);font-size:12px;margin-top:2px}
+.chat-x{margin-left:auto;background:none;border:none;color:rgba(255,255,255,0.55);cursor:pointer;font-size:18px;line-height:1;transition:color 0.2s}
+.chat-x:hover{color:#fff}
+
+.chat-msgs{
+  flex:1;padding:18px;overflow-y:auto;
+  background:var(--paper);
+  display:flex;flex-direction:column;gap:12px;
+}
+.chat-msgs::-webkit-scrollbar{width:3px}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--card-b)}
+.msg{
+  max-width:84%;font-size:14px;line-height:1.55;
+  padding:11px 16px;border-radius:16px;
+  animation:msgin 0.3s ease;
+}
+@keyframes msgin{from{opacity:0;transform:translateY(8px) scale(0.97)}to{opacity:1;transform:none}}
+.msg.bot{
+  background:var(--paper2);border:1px solid var(--card-b);
+  align-self:flex-start;border-bottom-left-radius:4px;
+  color:var(--ink);
+}
+.msg.user{
+  background:linear-gradient(135deg,var(--emerald),var(--emerald-d));
+  color:#fff;align-self:flex-end;border-bottom-right-radius:4px;
+}
+.msg.typing{background:var(--paper2);border:1px solid var(--card-b);align-self:flex-start}
+.tdots{display:flex;gap:5px;padding:3px 0}
+.tdots span{width:7px;height:7px;background:var(--ink3);border-radius:50%;animation:tda 1.4s infinite}
+.tdots span:nth-child(2){animation-delay:.2s}
+.tdots span:nth-child(3){animation-delay:.4s}
+@keyframes tda{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-5px)}}
+
+/* Pain chips section */
+.pain-section{
+  background:var(--paper);border-top:1px solid var(--card-b);
+  padding:12px 16px;
+}
+.pain-label{font-size:10.5px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.pain-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{
+  background:var(--paper2);border:1px solid var(--card-b);
+  color:var(--ink2);padding:6px 12px;border-radius:12px;
+  font-size:11.5px;font-weight:600;cursor:pointer;
+  transition:all 0.2s;white-space:nowrap;
+}
+.pchip:hover{background:var(--sidebar-bg);color:#fff;border-color:var(--sidebar-bg)}
+
+.chat-in{
+  padding:14px 16px;background:var(--paper2);
+  border-top:1px solid var(--card-b);display:flex;gap:9px;
+}
+.chat-in input{
+  flex:1;padding:11px 16px;
+  border:1px solid var(--card-b);border-radius:12px;
+  font-family:'Syne',sans-serif;font-size:14px;
+  outline:none;color:var(--ink);background:var(--paper);
+  transition:border-color 0.2s;
+}
+.chat-in input:focus{border-color:var(--emerald);background:var(--paper2)}
+.chat-in input::placeholder{color:var(--ink3)}
+.csend{
+  width:42px;height:42px;border-radius:12px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--emerald),var(--emerald-d));
+  color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;flex-shrink:0;
+}
+.csend:hover{transform:scale(1.06);box-shadow:0 4px 14px rgba(0,168,122,0.35)}
+
+/* ─── FLOATING ZONE ───────────────────────── */
+.fzone{
+  position:fixed;right:28px;bottom:108px;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+  z-index:200;
+}
+.fwrap{position:relative;display:flex;align-items:center}
+.flabel{
+  position:absolute;right:60px;
+  background:var(--sidebar-bg);color:rgba(255,255,255,0.9);
+  font-size:12px;font-weight:700;white-space:nowrap;
+  padding:6px 13px;border-radius:9px;
+  opacity:0;pointer-events:none;
+  transition:all 0.22s;
+  box-shadow:0 4px 14px rgba(10,31,20,0.2);
+}
+.fwrap:hover .flabel{opacity:1;right:56px}
+.fbtn{
+  width:48px;height:48px;border-radius:14px;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:21px;
+  box-shadow:var(--sh2);
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;overflow:hidden;
+}
+.fbtn:hover{transform:scale(1.12) translateY(-2px)}
+.fbtn.gold-btn{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:var(--ink)}
+.fbtn.rose-btn{background:linear-gradient(135deg,#FF7A8A,var(--rose));color:#fff}
+.fbtn.violet-btn{background:linear-gradient(135deg,#A98BF5,var(--violet));color:#fff}
+
+/* Chat main button */
+.chat-toggle{
+  position:fixed;bottom:28px;right:28px;
+  width:58px;height:58px;border-radius:18px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--emerald),var(--emerald-d));
+  color:#fff;font-size:24px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 28px rgba(0,168,122,0.40);
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  z-index:250;
+}
+.chat-toggle:hover{transform:scale(1.08) translateY(-2px)}
+
+/* ─── MISC ────────────────────────────────── */
+.divider{height:1px;background:var(--card-b);margin:16px 0}
+.row-between{display:flex;align-items:center;justify-content:space-between}
+.mono{font-family:'DM Mono',monospace}
+
+/* Stat row */
+.stat-r{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(10,31,20,0.04)}
+.stat-r:last-child{border:none}
+.stat-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.stat-info{flex:1}
+.stat-t{font-size:14px;font-weight:600;color:var(--ink)}
+.stat-s{font-size:12px;color:var(--ink3);margin-top:2px}
+
+/* Ticker */
+.ticker{overflow:hidden;background:var(--sidebar2);padding:8px 0;flex-shrink:0}
+.ticker-in{display:inline-flex;gap:52px;animation:tick 38s linear infinite;white-space:nowrap}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-item{font-size:11px;font-weight:700;color:rgba(255,255,255,0.40);display:flex;align-items:center;gap:8px}
+.tick-item strong{color:rgba(255,255,255,0.82)}
+.tick-dot{width:4px;height:4px;border-radius:50%;background:var(--emerald);flex-shrink:0}
+
+/* Score circle */
+.score{text-align:center;padding:14px 0}
+.score-n{font-family:'DM Mono',monospace;font-size:40px;font-weight:500;line-height:1}
+.score-l{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--ink3);margin-top:5px}
+
+/* Compare table */
+.cmp-g{display:grid;grid-template-columns:1fr 130px 140px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(10,31,20,0.04)}
+.cmp-g:last-child{border:none}
+.cmp-lbl{font-size:14px;font-weight:500;color:var(--ink)}
+.cmp-head{font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;text-align:center;padding:7px;border-radius:8px}
+
+/* Fade-in stagger */
+.f1{animation:fadein .4s .05s ease both}
+.f2{animation:fadein .4s .10s ease both}
+.f3{animation:fadein .4s .15s ease both}
+.f4{animation:fadein .4s .20s ease both}
+
+/* Pain answer styles in chat */
+.pain-a-title{font-weight:700;font-size:14px;margin-bottom:6px}
+.pain-a-item{font-size:13px;line-height:1.7;color:var(--ink2)}
+.pain-hl{font-weight:700;color:var(--ink)}
+.pain-rose{color:var(--rose);font-weight:700}
+.pain-green{color:var(--emerald-d);font-weight:700}
+.pain-amber{color:var(--amber);font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="vale-mark"><span>VALE</span></div>
+    <div class="sb-hospital">Hospital Regional de Duitama</div>
+    <div class="sb-sub">Ecosistema de Inteligencia Artificial</div>
+  </div>
+  <div class="sb-live"><div class="live-dot"></div><span class="live-txt">Dinámica Gerencial — Activo</span></div>
+
+  <div class="ticker">
+    <div class="ticker-in" id="tickIn">
+      <span class="tick-item"><span class="tick-dot"></span>UCI <strong>78%</strong></span>
+      <span class="tick-item"><span class="tick-dot"></span>Citas hoy <strong>482</strong></span>
+      <span class="tick-item"><span class="tick-dot"></span>Sin verificar <strong>162</strong></span>
+      <span class="tick-item"><span class="tick-dot"></span>Glosas <strong>$18.4M</strong></span>
+      <span class="tick-item"><span class="tick-dot"></span>Facturado <strong>$120M</strong></span>
+      <span class="tick-item"><span class="tick-dot"></span>Radicado <strong>94.2%</strong></span>
+      <span class="tick-item"><span class="tick-dot"></span>UCI <strong>78%</strong></span>
+      <span class="tick-item"><span class="tick-dot"></span>Citas hoy <strong>482</strong></span>
+      <span class="tick-item"><span class="tick-dot"></span>Sin verificar <strong>162</strong></span>
+      <span class="tick-item"><span class="tick-dot"></span>Glosas <strong>$18.4M</strong></span>
+      <span class="tick-item"><span class="tick-dot"></span>Facturado <strong>$120M</strong></span>
+      <span class="tick-item"><span class="tick-dot"></span>Radicado <strong>94.2%</strong></span>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-sec">Principal</div>
+    <div class="sb-item on" onclick="goTab('ejecutivo',this)"><span class="sb-ico">📊</span>Vista Ejecutiva</div>
+    <div class="sb-item" onclick="goTab('agenda',this)"><span class="sb-ico">📅</span>Agenda Semanal<span class="sb-badge a">12</span></div>
+    <div class="sb-sec">Operativo</div>
+    <div class="sb-item" onclick="goTab('verificacion',this)"><span class="sb-ico">🔍</span>Verificación Derechos<span class="sb-badge r">4</span></div>
+    <div class="sb-item" onclick="goTab('auditoria',this)"><span class="sb-ico">🛡️</span>Auditoría Interna<span class="sb-badge r">7</span></div>
+    <div class="sb-item" onclick="goTab('facturacion',this)"><span class="sb-ico">💰</span>Facturación<span class="sb-badge r">12</span></div>
+    <div class="sb-sec">Clínico</div>
+    <div class="sb-item" onclick="goTab('uci',this)"><span class="sb-ico">🏥</span>UCI & Hospitalización<span class="sb-badge r">!</span></div>
+    <div class="sb-item" onclick="goTab('flujo',this)"><span class="sb-ico">⚡</span>Flujo Inteligente</div>
+  </nav>
+
+  <div class="sb-clock">
+    <div class="clock-time" id="clk">--:--:--</div>
+    <div class="clock-date" id="clkd">Cargando...</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="top-left">
+      <span class="top-icon" id="ticon">📊</span>
+      <span class="top-title" id="ttitle">Vista Ejecutiva</span>
+    </div>
+    <div class="top-right">
+      <div class="top-chip chip-green"><span>●</span>Dinámica OK</div>
+      <div class="top-chip chip-rose" id="alertChip">🚨 7 alertas críticas</div>
+      <div class="notif" title="Notificaciones">🔔<div class="ndot"></div></div>
+    </div>
+  </div>
+
+  <div class="content" id="ct">
+
+    <!-- ══ EJECUTIVO ══════════════════════════ -->
+    <div class="pane on" id="p-ejecutivo">
+      <div class="g4 f1">
+        <div class="kpi">
+          <div class="kpi-glow" style="background:var(--emerald)"></div>
+          <div class="kpi-l">📋 Citas Agendadas Hoy</div>
+          <div class="kpi-v">482</div>
+          <div class="kpi-s"><span class="ktag" style="background:var(--emerald-bg);color:var(--emerald)">▲ 12%</span> vs ayer</div>
+          <div class="pr"><div class="pf" style="width:82%;background:var(--emerald)"></div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-glow" style="background:var(--emerald)"></div>
+          <div class="kpi-l">✅ Verificadas por IA</div>
+          <div class="kpi-v" style="color:var(--emerald)">320</div>
+          <div class="kpi-s"><span class="ktag" style="background:var(--emerald-bg);color:var(--emerald)">66.4%</span> del total</div>
+          <div class="pr"><div class="pf" style="width:66%;background:var(--emerald)"></div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-glow" style="background:var(--rose)"></div>
+          <div class="kpi-l">🚨 Sin Verificar (Sofía)</div>
+          <div class="kpi-v" style="color:var(--rose)">162</div>
+          <div class="kpi-s"><span class="ktag" style="background:var(--rose-bg);color:var(--rose)">Riesgo ventanilla</span></div>
+          <div class="pr"><div class="pf" style="width:34%;background:var(--rose)"></div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-glow" style="background:var(--gold)"></div>
+          <div class="kpi-l">💸 Riesgo de Glosa</div>
+          <div class="kpi-v" style="color:var(--gold)">$18.4M</div>
+          <div class="kpi-s"><span class="ktag" style="background:var(--gold-bg);color:var(--gold)">12 facturas</span></div>
+          <div class="pr"><div class="pf" style="width:55%;background:var(--gold)"></div></div>
+        </div>
+      </div>
+
+      <div class="g21 f2">
+        <div class="card">
+          <div class="card-h">
+            <div class="card-t">⚡ Sofía vs Ecosistema VALE</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 120px 130px;gap:8px;margin-bottom:14px">
+            <div></div>
+            <div class="cmp-head" style="background:var(--rose-bg);color:var(--rose)">Chatbot Sofía</div>
+            <div class="cmp-head" style="background:var(--emerald-bg);color:var(--emerald)">VALE IA</div>
+          </div>
+          <div class="cmp-g"><div class="cmp-lbl">📆 Agendamiento</div><div style="text-align:center"><span class="b bg">✓ Sí</span></div><div style="text-align:center"><span class="b bg">✓ Sí</span></div></div>
+          <div class="cmp-g"><div class="cmp-lbl">🔎 Verificación EPS real-time</div><div style="text-align:center"><span class="b br">✗ Ciego</span></div><div style="text-align:center"><span class="b bg">✓ &lt;3 seg</span></div></div>
+          <div class="cmp-g"><div class="cmp-lbl">📸 Pantallazo automático</div><div style="text-align:center"><span class="b br">✗ Manual</span></div><div style="text-align:center"><span class="b bg">✓ Auto</span></div></div>
+          <div class="cmp-g"><div class="cmp-lbl">🔗 Carga a Dinámica</div><div style="text-align:center"><span class="b br">✗ Lento</span></div><div style="text-align:center"><span class="b bg">✓ API</span></div></div>
+          <div class="cmp-g"><div class="cmp-lbl">🛡️ Auditoría pre-radicación</div><div style="text-align:center"><span class="b br">✗ No</span></div><div style="text-align:center"><span class="b bg">✓ IA</span></div></div>
+          <div class="cmp-g"><div class="cmp-lbl">📊 Dashboard en tiempo real</div><div style="text-align:center"><span class="b br">✗ No</span></div><div style="text-align:center"><span class="b bg">✓ Sí</span></div></div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:12px">
+          <div class="card-t">📡 Estado Actual</div>
+          <div class="abox g"><span class="abox-ico">🤖</span><div><div class="abox-t" style="color:var(--emerald)">Agente VALE Activo</div><div class="abox-s">320 verificaciones procesadas automáticamente</div></div></div>
+          <div class="abox a"><span class="abox-ico">⚠️</span><div><div class="abox-t" style="color:var(--amber)">162 Citas en Riesgo</div><div class="abox-s">Agendadas por Sofía sin verificar derechos</div></div></div>
+          <div class="abox r"><span class="abox-ico">💸</span><div><div class="abox-t" style="color:var(--rose)">2 Glosas vencen mañana</div><div class="abox-s">Exp. #0847 y #0831 — acción urgente</div></div></div>
+          <div style="padding:16px;background:var(--paper);border-radius:13px;text-align:center;margin-top:auto">
+            <div style="font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:5px">Efectividad VALE</div>
+            <div class="mono" style="font-size:32px;color:var(--emerald)">97.4%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="g3 f3">
+        <div class="card">
+          <div class="card-t" style="margin-bottom:14px">📈 Citas 7 días</div>
+          <div class="bars">
+            <div class="bar" style="height:55%;animation-delay:.05s"></div>
+            <div class="bar" style="height:70%;animation-delay:.1s"></div>
+            <div class="bar" style="height:45%;animation-delay:.15s"></div>
+            <div class="bar" style="height:52%;animation-delay:.2s"></div>
+            <div class="bar hi" style="height:100%;animation-delay:.25s"></div>
+            <div class="bar" style="height:30%;animation-delay:.3s"></div>
+            <div class="bar" style="height:18%;animation-delay:.35s"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px">
+            <span style="font-size:11px;color:var(--ink3)">L</span><span style="font-size:11px;color:var(--ink3)">M</span><span style="font-size:11px;color:var(--ink3)">X</span><span style="font-size:11px;color:var(--ink3)">J</span><span style="font-size:11px;color:var(--emerald);font-weight:700">HOY</span><span style="font-size:11px;color:var(--ink3)">S</span><span style="font-size:11px;color:var(--ink3)">D</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-t" style="margin-bottom:14px">🏦 Por EPS</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div><div class="row-between" style="margin-bottom:4px"><span style="font-size:14px;font-weight:600">Nueva EPS</span><span class="mono" style="font-size:13px;color:var(--emerald)">38%</span></div><div class="pr"><div class="pf" style="width:38%;background:var(--emerald)"></div></div></div>
+            <div><div class="row-between" style="margin-bottom:4px"><span style="font-size:14px;font-weight:600">Sanitas</span><span class="mono" style="font-size:13px;color:var(--gold)">22%</span></div><div class="pr"><div class="pf" style="width:22%;background:var(--gold)"></div></div></div>
+            <div><div class="row-between" style="margin-bottom:4px"><span style="font-size:14px;font-weight:600">Famisanar</span><span class="mono" style="font-size:13px;color:var(--amber)">18%</span></div><div class="pr"><div class="pf" style="width:18%;background:var(--amber)"></div></div></div>
+            <div><div class="row-between" style="margin-bottom:4px"><span style="font-size:14px;font-weight:600">SOAT / Otros</span><span class="mono" style="font-size:13px;color:var(--rose)">22%</span></div><div class="pr"><div class="pf" style="width:22%;background:var(--rose)"></div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-t" style="margin-bottom:14px">⏱️ Tiempo de proceso</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="padding:12px 14px;background:var(--rose-bg);border-radius:11px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13.5px;font-weight:600">Verificación manual</span><span class="mono" style="font-size:17px;color:var(--rose)">4 min</span></div>
+            <div style="padding:12px 14px;background:var(--emerald-bg);border:1px solid rgba(0,168,122,0.18);border-radius:11px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13.5px;font-weight:600;color:var(--emerald)">Verificación VALE</span><span class="mono" style="font-size:17px;color:var(--emerald)">&lt;3 seg</span></div>
+            <div style="padding:12px 14px;background:var(--rose-bg);border-radius:11px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13.5px;font-weight:600">Reporte gerencial</span><span class="mono" style="font-size:17px;color:var(--rose)">5 días</span></div>
+            <div style="padding:12px 14px;background:var(--emerald-bg);border:1px solid rgba(0,168,122,0.18);border-radius:11px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13.5px;font-weight:600;color:var(--emerald)">Reporte VALE</span><span class="mono" style="font-size:17px;color:var(--emerald)">Instantáneo</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ AGENDA ══════════════════════════════ -->
+    <div class="pane" id="p-agenda">
+      <div class="g4 f1">
+        <div class="kpi"><div class="kpi-l">📅 Total Semana</div><div class="kpi-v">187</div><div class="kpi-s">citas programadas</div></div>
+        <div class="kpi"><div class="kpi-l">✅ Confirmadas</div><div class="kpi-v" style="color:var(--emerald)">142</div><div class="kpi-s"><span class="ktag" style="background:var(--emerald-bg);color:var(--emerald)">75.9%</span></div></div>
+        <div class="kpi"><div class="kpi-l">❌ Canceladas</div><div class="kpi-v" style="color:var(--rose)">23</div><div class="kpi-s"><span class="ktag" style="background:var(--rose-bg);color:var(--rose)">12.3%</span></div></div>
+        <div class="kpi"><div class="kpi-l">🔄 Reprogramadas</div><div class="kpi-v" style="color:var(--amber)">22</div><div class="kpi-s"><span class="ktag" style="background:var(--amber-bg);color:var(--amber)">11.8%</span></div></div>
+      </div>
+      <div class="card f2 mb">
+        <div class="sh"><div class="st">📅 Semana 17–21 Febrero 2025</div><div style="display:flex;gap:7px"><span class="b bg">● Confirmada</span><span class="b br">● Cancelada</span><span class="b ba">● Reprogramada</span><span class="b bv">● Pendiente</span></div></div>
+        <div class="wk">
+          <div class="wk-head">Hora</div><div class="wk-head">Lun 17</div><div class="wk-head">Mar 18</div><div class="wk-head">Mié 19</div><div class="wk-head">Jue 20</div><div class="wk-head">Vie 21</div>
+          <div class="wk-t">08:00</div><div class="wk-c"><div class="ev con">Jenny M. — Gral.</div></div><div class="wk-c"><div class="ev con">Rosa P. — Pediatría</div></div><div class="wk-c"><div class="ev con">Andrés C. — Ortop.</div></div><div class="wk-c"><div class="ev rep">Sandra R. → Vie.</div></div><div class="wk-c"><div class="ev con">Sandra R. — Derm.</div></div>
+          <div class="wk-t">09:00</div><div class="wk-c"><div class="ev con">Luis F. — Cardiol.</div></div><div class="wk-c"><div class="ev can">María L. — Ginec.</div></div><div class="wk-c"><div class="ev con">Camila V. — Gral.</div></div><div class="wk-c"><div class="ev con">Jorge B. — Neur.</div></div><div class="wk-c"><div class="ev pen">Felipe R. — Urol.</div></div>
+          <div class="wk-t">10:00</div><div class="wk-c"><div class="ev con">Carlos M. — Cardiol.</div></div><div class="wk-c"><div class="ev rep">Luis G. → Jue.</div></div><div class="wk-c"><div class="ev con">Diana S. — Pediatría</div></div><div class="wk-c"><div class="ev con">Luis G. — Ortop.</div><div class="ev con">Mónica P. — Cardiol.</div></div><div class="wk-c"><div class="ev con">Julio T. — Urol.</div></div>
+          <div class="wk-t">11:00</div><div class="wk-c"><div class="ev con">Patricia H. — Derm.</div></div><div class="wk-c"><div class="ev con">Héctor N. — Gral.</div></div><div class="wk-c"><div class="ev can">Pablo M. — Cardiol.</div></div><div class="wk-c"><div class="ev con">Laura Q. — Ginec.</div></div><div class="wk-c"><div class="ev con">Gloria A. — Gral.</div></div>
+          <div class="wk-t">14:00</div><div class="wk-c"><div class="ev con">Mario T. — Neur.</div></div><div class="wk-c"><div class="ev con">Bertha O. — Derm.</div></div><div class="wk-c"><div class="ev con">Pedro Á. — Neur.</div></div><div class="wk-c"><div class="ev rep">Sara L. → Vie.</div></div><div class="wk-c"><div class="ev con">Sara L. — Oftalm.</div></div>
+          <div class="wk-t">15:00</div><div class="wk-c"><div class="ev pen">Roberto C. — Ortop.</div></div><div class="wk-c"><div class="ev con">Isabel P. — Ginec.</div></div><div class="wk-c"><div class="ev con">Marcos V. — Urol.</div></div><div class="wk-c"><div class="ev con">Nadia R. — Derm.</div></div><div class="wk-c"><div class="ev can">Ana V. — Oftalm.</div></div>
+        </div>
+      </div>
+      <div class="g2 f3">
+        <div class="card">
+          <div class="sh"><div class="st">📋 Detalle de Pacientes</div><div class="sa">Exportar</div></div>
+          <table class="tbl">
+            <thead><tr><th>Paciente</th><th>Especialidad</th><th>Fecha</th><th>Canal</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Jenny Moreno</strong><br><small style="color:var(--ink3)">CC: 1.052.***</small></td><td>Medicina Gral.</td><td class="mono" style="font-size:12.5px">Lun 08:00</td><td><span class="b bg">WhatsApp</span></td><td><span class="b bg">✓ Conf.</span></td></tr>
+              <tr><td><strong>Carlos Martínez</strong><br><small style="color:var(--ink3)">CC: 79.***</small></td><td>Cardiología</td><td class="mono" style="font-size:12.5px">Lun 10:30</td><td><span class="b bg">VALE</span></td><td><span class="b bg">✓ Conf.</span></td></tr>
+              <tr><td><strong>María López</strong><br><small style="color:var(--ink3)">CC: 52.***</small></td><td>Ginecología</td><td class="mono" style="font-size:12.5px">Mar 09:00</td><td><span class="b br">Sofía</span></td><td><span class="b br">✗ Cancel.</span></td></tr>
+              <tr><td><strong>Luis Gómez</strong><br><small style="color:var(--ink3)">CC: 80.***</small></td><td>Ortopedia</td><td class="mono" style="font-size:12.5px">Mar 10:00</td><td><span class="b ba">Call C.</span></td><td><span class="b ba">↩ Reprogram.</span></td></tr>
+              <tr><td><strong>Rosa Pineda</strong><br><small style="color:var(--ink3)">CC: 41.***</small></td><td>Pediatría</td><td class="mono" style="font-size:12.5px">Mié 08:30</td><td><span class="b bg">WhatsApp</span></td><td><span class="b bg">✓ Conf.</span></td></tr>
+              <tr><td><strong>Sandra Ruiz</strong><br><small style="color:var(--ink3)">CC: 46.***</small></td><td>Dermatología</td><td class="mono" style="font-size:12.5px">Jue→Vie</td><td><span class="b br">Sofía</span></td><td><span class="b ba">↩ Reprogram.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-t" style="margin-bottom:16px">📊 Motivos de Cancelación</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="padding:13px 16px;background:var(--rose-bg);border-radius:12px;border-left:4px solid var(--rose)"><div class="row-between" style="margin-bottom:5px"><span style="font-size:14px;font-weight:700;color:var(--rose)">Derechos inactivos EPS</span><span class="mono" style="font-size:18px;color:var(--rose)">9</span></div><div class="pr"><div class="pf" style="width:39%;background:var(--rose)"></div></div><div style="font-size:12px;color:var(--ink3);margin-top:5px">100% evitable con verificación VALE previa</div></div>
+            <div style="padding:13px 16px;background:var(--amber-bg);border-radius:12px;border-left:4px solid var(--amber)"><div class="row-between" style="margin-bottom:5px"><span style="font-size:14px;font-weight:700;color:var(--amber)">Inasistencia paciente</span><span class="mono" style="font-size:18px;color:var(--amber)">7</span></div><div class="pr"><div class="pf" style="width:30%;background:var(--amber)"></div></div><div style="font-size:12px;color:var(--ink3);margin-top:5px">Reducible con recordatorios automáticos</div></div>
+            <div style="padding:13px 16px;background:var(--violet-bg);border-radius:12px;border-left:4px solid var(--violet)"><div class="row-between" style="margin-bottom:5px"><span style="font-size:14px;font-weight:700;color:var(--violet)">Médico no disponible</span><span class="mono" style="font-size:18px;color:var(--violet)">5</span></div><div class="pr"><div class="pf" style="width:22%;background:var(--violet)"></div></div></div>
+            <div style="padding:13px 16px;background:var(--paper);border-radius:12px;border-left:4px solid var(--ink3)"><div class="row-between" style="margin-bottom:5px"><span style="font-size:14px;font-weight:600">Cancelación voluntaria</span><span class="mono" style="font-size:18px">2</span></div><div class="pr"><div class="pf" style="width:9%;background:var(--ink3)"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ VERIFICACIÓN ════════════════════════ -->
+    <div class="pane" id="p-verificacion">
+      <div class="g3 f1">
+        <div class="kpi"><div class="kpi-l">✅ Verificadas hoy</div><div class="kpi-v" style="color:var(--emerald)">320</div><div class="kpi-s"><span class="ktag" style="background:var(--emerald-bg);color:var(--emerald)">Automáticas</span></div></div>
+        <div class="kpi"><div class="kpi-l">⏳ En proceso</div><div class="kpi-v" style="color:var(--amber)">18</div><div class="kpi-s"><span class="ktag" style="background:var(--amber-bg);color:var(--amber)">Portal lento</span></div></div>
+        <div class="kpi"><div class="kpi-l">❌ Sin derechos</div><div class="kpi-v" style="color:var(--rose)">24</div><div class="kpi-s"><span class="ktag" style="background:var(--rose-bg);color:var(--rose)">Alertas generadas</span></div></div>
+      </div>
+      <div class="card f2">
+        <div class="sh"><div class="st">🔍 Monitor de Verificación en Tiempo Real</div><div class="b bg" style="padding:8px 14px">🤖 Agente Activo</div></div>
+        <table class="tbl">
+          <thead><tr><th>Paciente / CC</th><th>Canal</th><th>EPS / Entidad</th><th>Estado Derechos</th><th>Soporte Dinámica</th><th>Tiempo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Jenny Moreno</strong><br><small style="color:var(--ink3)">1.052.***</small></td><td><span class="b bg">Call Center</span></td><td>Nueva EPS (Subsidiado)</td><td><span class="b bg">✓ Activo</span></td><td><span class="b bg">📎 PDF</span></td><td><span class="mono" style="font-size:12.5px;color:var(--emerald)">2.1 s</span></td></tr>
+            <tr><td><strong>Carlos Martínez</strong><br><small style="color:var(--ink3)">79.***</small></td><td><span class="b br">Sofía</span></td><td>Sanitas</td><td><span class="b ba">⏳ Verificando</span></td><td><span class="b ba">Pendiente</span></td><td><span class="mono" style="font-size:12.5px;color:var(--amber)">1.4 s</span></td></tr>
+            <tr><td><strong>María López</strong><br><small style="color:var(--ink3)">52.***</small></td><td><span class="b br">Sofía</span></td><td>SOAT Liberty</td><td><span class="b br">✗ Sin derechos</span></td><td><span class="b br">🚨 Alerta</span></td><td><span class="mono" style="font-size:12.5px;color:var(--rose)">2.8 s</span></td></tr>
+            <tr><td><strong>Luis Gómez</strong><br><small style="color:var(--ink3)">80.***</small></td><td><span class="b bg">VALE WA</span></td><td>Nueva EPS (Contributivo)</td><td><span class="b bg">✓ Activo</span></td><td><span class="b bg">📎 PDF</span></td><td><span class="mono" style="font-size:12.5px;color:var(--emerald)">1.9 s</span></td></tr>
+            <tr><td><strong>Sandra Ruiz</strong><br><small style="color:var(--ink3)">46.***</small></td><td><span class="b br">Sofía</span></td><td>Aliansalud</td><td><span class="b br">✗ Contrato vencido</span></td><td><span class="b br">🚨 Bloqueada</span></td><td><span class="mono" style="font-size:12.5px;color:var(--rose)">2.0 s</span></td></tr>
+            <tr><td><strong>Julio Torres</strong><br><small style="color:var(--ink3)">88.***</small></td><td><span class="b bg">VALE App</span></td><td>Compensar</td><td><span class="b bg">✓ Activo</span></td><td><span class="b bg">📎 PDF</span></td><td><span class="mono" style="font-size:12.5px;color:var(--emerald)">1.7 s</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ AUDITORÍA ═══════════════════════════ -->
+    <div class="pane" id="p-auditoria">
+      <div class="g4 f1">
+        <div class="kpi"><div class="kpi-l">🛡️ Revisados hoy</div><div class="kpi-v" style="color:var(--emerald)">248</div></div>
+        <div class="kpi"><div class="kpi-l">✅ Aprobados</div><div class="kpi-v" style="color:var(--emerald)">221</div><div class="kpi-s"><span class="ktag" style="background:var(--emerald-bg);color:var(--emerald)">89.1%</span></div></div>
+        <div class="kpi"><div class="kpi-l">⚠️ Con alertas</div><div class="kpi-v" style="color:var(--amber)">20</div><div class="kpi-s"><span class="ktag" style="background:var(--amber-bg);color:var(--amber)">Requieren revisión</span></div></div>
+        <div class="kpi"><div class="kpi-l">🚫 Bloqueados</div><div class="kpi-v" style="color:var(--rose)">7</div><div class="kpi-s"><span class="ktag" style="background:var(--rose-bg);color:var(--rose)">No pueden radicar</span></div></div>
+      </div>
+      <div class="g2 f2">
+        <div class="card">
+          <div class="card-t" style="margin-bottom:16px">🔎 Checklist Pre-Radicación</div>
+          <div class="stat-r"><div class="stat-ico" style="background:var(--emerald-bg)">📸</div><div class="stat-info"><div class="stat-t">Pantallazos de vigencia EPS</div><div class="stat-s">320 de 320 con soporte PDF</div></div><span class="b bg">✓ OK</span></div>
+          <div class="stat-r"><div class="stat-ico" style="background:var(--emerald-bg)">🏷️</div><div class="stat-info"><div class="stat-t">Códigos CUPS por especialidad</div><div class="stat-s">Parametrización aplicada según contrato</div></div><span class="b bg">✓ OK</span></div>
+          <div class="stat-r"><div class="stat-ico" style="background:var(--amber-bg)">📋</div><div class="stat-info"><div class="stat-t">Autorizaciones médicas</div><div class="stat-s">7 expedientes con autorización pendiente</div></div><span class="b ba">⚠ 7</span></div>
+          <div class="stat-r"><div class="stat-ico" style="background:var(--amber-bg)">✍️</div><div class="stat-info"><div class="stat-t">Firmas médico tratante</div><div class="stat-s">Resonancias sin firma digital (3 casos)</div></div><span class="b ba">⚠ 3</span></div>
+          <div class="stat-r"><div class="stat-ico" style="background:var(--rose-bg)">⛔</div><div class="stat-info"><div class="stat-t">Copagos y cuotas moderadoras</div><div class="stat-s">4 pacientes con saldo pendiente</div></div><span class="b br">✗ 4</span></div>
+          <div class="stat-r"><div class="stat-ico" style="background:var(--emerald-bg)">📅</div><div class="stat-info"><div class="stat-t">Plazo 21 días (Res. 2275)</div><div class="stat-s">97.6% radicado en tiempo</div></div><span class="b bg">✓ OK</span></div>
+          <div class="stat-r"><div class="stat-ico" style="background:var(--rose-bg)">🔗</div><div class="stat-info"><div class="stat-t">Servicios dentro de contrato EPS</div><div class="stat-s">3 servicios fuera de contrato Nueva EPS</div></div><span class="b br">✗ 3</span></div>
+          <div class="stat-r"><div class="stat-ico" style="background:var(--emerald-bg)">🏥</div><div class="stat-info"><div class="stat-t">Diagnóstico CIE-10 coherente</div><div class="stat-s">Validación cruzada con historia clínica</div></div><span class="b bg">✓ OK</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="card">
+            <div class="card-t" style="margin-bottom:14px">🚨 Expedientes Bloqueados</div>
+            <div class="abox r"><span class="abox-ico">🔴</span><div><div class="abox-t" style="color:var(--rose)">Exp. #2025-0847 — María L. (Ginecología)</div><div class="abox-s">Sin pantallazo SOAT. Generado por Sofía. VALE recuperando soporte.</div></div></div>
+            <div class="abox r"><span class="abox-ico">🔴</span><div><div class="abox-t" style="color:var(--rose)">Exp. #2025-0831 — Sandra R. (Dermatología)</div><div class="abox-s">Contrato Aliansalud vencido. Escalar a Facturación.</div></div></div>
+            <div class="abox a"><span class="abox-ico">⚠️</span><div><div class="abox-t" style="color:var(--amber)">#0802 a #0808 — 7 expedientes</div><div class="abox-s">Autorizaciones pendientes Nueva EPS. Plazo: 48 horas.</div></div></div>
+          </div>
+          <div class="card" style="text-align:center">
+            <div class="card-t" style="justify-content:center;margin-bottom:14px">📊 Calidad Documental</div>
+            <div style="display:flex;justify-content:space-around">
+              <div class="score"><div class="score-n" style="color:var(--emerald)">94%</div><div class="score-l">General</div></div>
+              <div style="width:1px;background:var(--card-b)"></div>
+              <div class="score"><div class="score-n" style="color:var(--emerald)">98%</div><div class="score-l">Soportes</div></div>
+              <div style="width:1px;background:var(--card-b)"></div>
+              <div class="score"><div class="score-n" style="color:var(--gold)">91%</div><div class="score-l">Códigos</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ FACTURACIÓN ═════════════════════════ -->
+    <div class="pane" id="p-facturacion">
+      <div class="g4 f1">
+        <div class="kpi"><div class="kpi-l">💰 Facturado</div><div class="kpi-v" style="color:var(--emerald)">$120M</div><div class="kpi-s"><span class="ktag" style="background:var(--emerald-bg);color:var(--emerald)">▲ 8%</span></div></div>
+        <div class="kpi"><div class="kpi-l">✉️ Radicado</div><div class="kpi-v" style="color:var(--emerald)">$113M</div><div class="kpi-s"><span class="ktag" style="background:var(--emerald-bg);color:var(--emerald)">94.2%</span></div></div>
+        <div class="kpi"><div class="kpi-l">💳 Recaudado</div><div class="kpi-v" style="color:var(--gold)">$87M</div><div class="kpi-s"><span class="ktag" style="background:var(--gold-bg);color:var(--gold)">72.5%</span></div></div>
+        <div class="kpi"><div class="kpi-l">🚫 Glosas Activas</div><div class="kpi-v" style="color:var(--rose)">$18.4M</div><div class="kpi-s"><span class="ktag" style="background:var(--rose-bg);color:var(--rose)">12 facturas</span></div></div>
+      </div>
+      <div class="g2 f2">
+        <div class="card">
+          <div class="card-t" style="margin-bottom:16px">⏱️ Plazos Resoluciones 2275 / 2284</div>
+          <div class="bsteps">
+            <div class="bstep"><div class="bstep-n">21</div><div class="bstep-l">Días para radicar</div><div class="bstep-s" style="color:var(--emerald)">✓ 97.6% en plazo</div></div>
+            <div class="bstep" style="background:var(--paper)"><div class="bstep-n" style="color:var(--amber)">5</div><div class="bstep-l">Días objetar EPS</div><div class="bstep-s" style="color:var(--amber)">3 en ventana activa</div></div>
+            <div class="bstep"><div class="bstep-n" style="color:var(--rose)">5</div><div class="bstep-l">Días refutar hosp.</div><div class="bstep-s" style="color:var(--rose)">⚠ 2 vencen mañana</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div class="row-between"><span style="font-size:14px;font-weight:600">Nueva EPS</span><div style="flex:1;margin:0 12px"><div class="pr"><div class="pf" style="width:96%;background:var(--emerald)"></div></div></div><span class="mono" style="font-size:13px;color:var(--emerald)">96%</span></div>
+            <div class="row-between"><span style="font-size:14px;font-weight:600">Sanitas</span><div style="flex:1;margin:0 12px"><div class="pr"><div class="pf" style="width:94%;background:var(--emerald)"></div></div></div><span class="mono" style="font-size:13px;color:var(--emerald)">94%</span></div>
+            <div class="row-between"><span style="font-size:14px;font-weight:600">Famisanar</span><div style="flex:1;margin:0 12px"><div class="pr"><div class="pf" style="width:89%;background:var(--amber)"></div></div></div><span class="mono" style="font-size:13px;color:var(--amber)">89%</span></div>
+            <div class="row-between"><span style="font-size:14px;font-weight:600">Aliansalud</span><div style="flex:1;margin:0 12px"><div class="pr"><div class="pf" style="width:78%;background:var(--rose)"></div></div></div><span class="mono" style="font-size:13px;color:var(--rose)">78%</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-t" style="margin-bottom:14px">📋 Glosas Activas — Detalle</div>
+          <table class="tbl">
+            <thead><tr><th>Expediente</th><th>Motivo</th><th>Valor</th><th>Días</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td class="mono" style="font-size:12.5px">#0847</td><td>Sin pantallazo vigencia</td><td class="mono" style="font-size:13px;color:var(--rose)">$4.2M</td><td class="mono" style="font-size:12.5px;color:var(--rose)">1 día ⚠</td><td><span class="b ba">🔄 VALE</span></td></tr>
+              <tr><td class="mono" style="font-size:12.5px">#0831</td><td>Contrato vencido</td><td class="mono" style="font-size:13px;color:var(--rose)">$3.8M</td><td class="mono" style="font-size:12.5px;color:var(--rose)">2 días ⚠</td><td><span class="b br">⛔ Bloq.</span></td></tr>
+              <tr><td class="mono" style="font-size:12.5px">#0812</td><td>Código CUPS errado</td><td class="mono" style="font-size:13px;color:var(--amber)">$2.1M</td><td class="mono" style="font-size:12.5px;color:var(--amber)">3 días</td><td><span class="b ba">⚠ Rev.</span></td></tr>
+              <tr><td class="mono" style="font-size:12.5px">#0798</td><td>Sin autorización</td><td class="mono" style="font-size:13px;color:var(--amber)">$1.9M</td><td class="mono" style="font-size:12.5px">4 días</td><td><span class="b ba">⚠ Rev.</span></td></tr>
+              <tr><td class="mono" style="font-size:12.5px">#0751</td><td>Sin firma médico</td><td class="mono" style="font-size:13px;color:var(--amber)">$1.5M</td><td class="mono" style="font-size:12.5px">5 días</td><td><span class="b bg">✓ Refutado</span></td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:14px;padding:14px;background:var(--gold-bg);border:1px solid rgba(212,144,10,0.2);border-radius:12px">
+            <div style="font-size:13.5px;font-weight:700;color:var(--gold)">⚡ VALE recuperando soportes para 7 glosas</div>
+            <div class="pr" style="margin-top:8px"><div class="pf" style="width:58%;background:var(--gold)"></div></div>
+            <div style="font-size:12px;color:var(--ink3);margin-top:5px">58% — Estimado: 2h 15min restantes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ UCI ═════════════════════════════════ -->
+    <div class="pane" id="p-uci">
+      <div class="g3 f1">
+        <div class="kpi"><div class="kpi-l">🏥 Ocupación UCI</div><div class="kpi-v" style="color:var(--rose)">78%</div><div class="kpi-s"><span class="ktag" style="background:var(--rose-bg);color:var(--rose)">Alta ocupación</span> — 16/20</div><div class="pr" style="margin-top:12px"><div class="pf" style="width:78%;background:linear-gradient(90deg,var(--emerald),var(--amber),var(--rose))"></div></div></div>
+        <div class="kpi"><div class="kpi-l">🛏️ Hospitalización</div><div class="kpi-v" style="color:var(--amber)">63%</div><div class="kpi-s"><span class="ktag" style="background:var(--amber-bg);color:var(--amber)">Media</span> — 75/120</div><div class="pr" style="margin-top:12px"><div class="pf" style="width:63%;background:var(--amber)"></div></div></div>
+        <div class="kpi"><div class="kpi-l">🔄 Giro de camas</div><div class="kpi-v">4.2</div><div class="kpi-s"><span class="ktag" style="background:var(--emerald-bg);color:var(--emerald)">▲ 0.4</span> días prom.</div></div>
+      </div>
+      <div class="g2 f2">
+        <div class="card">
+          <div class="card-t" style="margin-bottom:14px">🚨 Alertas Predictivas</div>
+          <div class="abox r"><span class="abox-ico">🔴</span><div><div class="abox-t" style="color:var(--rose)">CRÍTICO: UCI al 78% — colapso en ~4h</div><div class="abox-s">Si tendencia +2 pac/hora continúa, se alcanza 100% a las 14:30. <strong>Habilitar expansión Piso 3.</strong></div></div></div>
+          <div class="abox a"><span class="abox-ico">⚠️</span><div><div class="abox-t" style="color:var(--amber)">3 pacientes listos para paso a hospitalización</div><div class="abox-s">Camas 04, 11 y 16 — condición estable. Pendiente aval Dr. Pertuz.</div></div></div>
+          <div class="abox g"><span class="abox-ico">✅</span><div><div class="abox-t" style="color:var(--emerald)">Insumos UCI: Stock para 72 horas</div><div class="abox-s">Medicamentos críticos y soporte vital disponibles.</div></div></div>
+          <div class="card-t" style="margin:18px 0 12px">📈 Productividad 30 días</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div class="row-between"><span style="font-size:14px;font-weight:600">Consulta Externa</span><div style="flex:1;margin:0 12px"><div class="pr"><div class="pf" style="width:92%;background:var(--emerald)"></div></div></div><span class="mono" style="font-size:12.5px;color:var(--emerald)">1,248</span></div>
+            <div class="row-between"><span style="font-size:14px;font-weight:600">Urgencias</span><div style="flex:1;margin:0 12px"><div class="pr"><div class="pf" style="width:74%;background:var(--rose)"></div></div></div><span class="mono" style="font-size:12.5px;color:var(--rose)">847</span></div>
+            <div class="row-between"><span style="font-size:14px;font-weight:600">Hospitalización</span><div style="flex:1;margin:0 12px"><div class="pr"><div class="pf" style="width:58%;background:var(--amber)"></div></div></div><span class="mono" style="font-size:12.5px;color:var(--amber)">412</span></div>
+            <div class="row-between"><span style="font-size:14px;font-weight:600">UCI</span><div style="flex:1;margin:0 12px"><div class="pr"><div class="pf" style="width:38%;background:var(--violet)"></div></div></div><span class="mono" style="font-size:12.5px;color:var(--violet)">89</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-t" style="margin-bottom:14px">🛏️ Mapa de Camas UCI — 20 camas</div>
+          <div class="beds">
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">01</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">02</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--emerald-bg);border-color:rgba(0,168,122,0.2)"><div class="bed-n" style="color:var(--emerald)">03</div><div class="bed-s">Libre</div></div>
+            <div class="bed" style="background:var(--amber-bg);border-color:rgba(224,123,42,0.2)"><div class="bed-n" style="color:var(--amber)">04</div><div class="bed-s">Alta↑</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">05</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">06</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">07</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--emerald-bg);border-color:rgba(0,168,122,0.2)"><div class="bed-n" style="color:var(--emerald)">08</div><div class="bed-s">Libre</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">09</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">10</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--amber-bg);border-color:rgba(224,123,42,0.2)"><div class="bed-n" style="color:var(--amber)">11</div><div class="bed-s">Alta↑</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">12</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">13</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">14</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">15</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--amber-bg);border-color:rgba(224,123,42,0.2)"><div class="bed-n" style="color:var(--amber)">16</div><div class="bed-s">Alta↑</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">17</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--emerald-bg);border-color:rgba(0,168,122,0.2)"><div class="bed-n" style="color:var(--emerald)">18</div><div class="bed-s">Libre</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">19</div><div class="bed-s">Ocup.</div></div>
+            <div class="bed" style="background:var(--rose-bg);border-color:rgba(232,69,90,0.2)"><div class="bed-n" style="color:var(--rose)">20</div><div class="bed-s">Ocup.</div></div>
+          </div>
+          <div style="display:flex;gap:16px;margin-top:12px;font-size:12px;font-weight:700">
+            <span style="color:var(--rose)">● Ocupada (16)</span>
+            <span style="color:var(--emerald)">● Libre (3)</span>
+            <span style="color:var(--amber)">● Alta próxima (3)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ FLUJO ═══════════════════════════════ -->
+    <div class="pane" id="p-flujo">
+      <div class="card f1 mb">
+        <div class="card-t" style="margin-bottom:8px">⚡ Nuevo Flujo de Agendamiento Inteligente VALE</div>
+        <div class="flow">
+          <div class="fstep"><div class="ficon" style="background:var(--emerald-bg)">👤</div><div class="flabel">Paciente Jenny</div><div class="fsub">Solicita cita</div></div>
+          <div class="farrow">→</div>
+          <div class="fstep"><div class="ficon" style="background:var(--violet-bg)">💬</div><div class="flabel">Sofía / VALE</div><div class="fsub">WhatsApp · Web</div></div>
+          <div class="farrow">→</div>
+          <div class="fstep"><div class="ficon" style="background:var(--gold-bg);animation:livepulse 2s infinite">🤖</div><div class="flabel">Agente VALE</div><div class="fsub">Intercepta</div></div>
+          <div class="farrow">→</div>
+          <div class="fstep"><div class="ficon" style="background:var(--emerald-bg)">🔍</div><div class="flabel">ADRES / EPS</div><div class="fsub">&lt; 3 segundos</div></div>
+          <div class="farrow">→</div>
+          <div class="fbranch">
+            <div class="fbi" style="background:var(--emerald-bg);color:var(--emerald-d)">✅ Activo → Dinámica → Confirma</div>
+            <div class="fbi" style="background:var(--rose-bg);color:var(--rose)">❌ Inactivo → Informa → No agenda</div>
+          </div>
+        </div>
+        <div style="padding:14px 20px;background:linear-gradient(135deg,var(--emerald-bg),rgba(0,92,60,0.04));border-radius:13px;border:1px solid rgba(0,168,122,0.18);text-align:center;font-size:15px">
+          <em style="font-family:'Lora',serif;color:var(--emerald-d)">"Cada cita asignada es una cita facturable. Eliminamos el rechazo en ventanilla."</em>
+        </div>
+      </div>
+      <div class="g2 f2">
+        <div class="card">
+          <div class="card-t" style="margin-bottom:16px">🤖 Los 4 Agentes Especializados</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="padding:15px;background:var(--emerald-bg);border-radius:13px;border-left:4px solid var(--emerald)"><div style="font-size:14px;font-weight:700;color:var(--emerald-d)">📅 Agente de Agendamiento</div><div style="font-size:13px;color:var(--ink2);margin-top:5px">Validación de derechos en tiempo real. Solo agenda si el paciente está activo en EPS.</div></div>
+            <div style="padding:15px;background:var(--violet-bg);border-radius:13px;border-left:4px solid var(--violet)"><div style="font-size:14px;font-weight:700;color:var(--violet)">🧹 Agente de Limpieza de Data</div><div style="font-size:13px;color:var(--ink2);margin-top:5px">Estandariza la información para evitar duplicados en Dinámica. ETL continuo.</div></div>
+            <div style="padding:15px;background:var(--gold-bg);border-radius:13px;border-left:4px solid var(--gold)"><div style="font-size:14px;font-weight:700;color:var(--gold)">🛡️ Agente de Auditoría (Vero)</div><div style="font-size:13px;color:var(--ink2);margin-top:5px">Bloquea facturas con soportes incompletos antes de radicar. Zero glosas administrativas.</div></div>
+            <div style="padding:15px;background:var(--rose-bg);border-radius:13px;border-left:4px solid var(--rose)"><div style="font-size:14px;font-weight:700;color:var(--rose)">💰 Agente de Facturación</div><div style="font-size:13px;color:var(--ink2);margin-top:5px">Cruza servicios vs contratos (Res. 2275). Prepara refutaciones en ventana de 5 días.</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-t" style="margin-bottom:16px">🧠 Dinámica Gerencial — Centro de Inteligencia</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="padding:16px;background:var(--paper);border-radius:13px;text-align:center"><div style="font-size:26px;margin-bottom:8px">🔐</div><div style="font-size:13.5px;font-weight:700">Fuente Única</div><div style="font-size:12px;color:var(--ink3);margin-top:4px">Todas las validaciones se inyectan aquí</div></div>
+            <div style="padding:16px;background:var(--paper);border-radius:13px;text-align:center"><div style="font-size:26px;margin-bottom:8px">⚡</div><div style="font-size:13.5px;font-weight:700">Sin Doble Digitación</div><div style="font-size:12px;color:var(--ink3);margin-top:4px">Agente escribe directo en Dinámica</div></div>
+            <div style="padding:16px;background:var(--paper);border-radius:13px;text-align:center"><div style="font-size:26px;margin-bottom:8px">🔒</div><div style="font-size:13.5px;font-weight:700">On-Premise</div><div style="font-size:12px;color:var(--ink3);margin-top:4px">Servidores del hospital. Túneles seguros.</div></div>
+            <div style="padding:16px;background:var(--paper);border-radius:13px;text-align:center"><div style="font-size:26px;margin-bottom:8px">📡</div><div style="font-size:13.5px;font-weight:700">API + RPA</div><div style="font-size:12px;color:var(--ink3);margin-top:4px">Híbrido: API cuando existe, RPA cuando no</div></div>
+          </div>
+          <div style="margin-top:14px;padding:14px;background:var(--sidebar-bg);color:rgba(255,255,255,0.75);border-radius:12px;text-align:center;font-size:13.5px">
+            🏥 Demo próxima semana: <strong style="color:var(--emerald)">Nueva EPS en vivo</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ─── FLOATING BUTTONS ──────────────────── -->
+<div class="fzone">
+  <div class="fwrap" id="pdfMenuWrap" style="display:none;flex-direction:column;align-items:flex-end;gap:6px">
+    <div class="pdf-menu" id="pdfMenu"></div>
+  </div>
+  <div class="fwrap"><span class="flabel">Descargar PDF</span><button class="fbtn gold-btn" id="pdfMainBtn" onclick="togglePdfMenu()">📄</button></div>
+  <div class="fwrap"><span class="flabel">7 alertas críticas</span><button class="fbtn rose-btn" id="alertBtn" onclick="pulseAlert()">🚨</button></div>
+  <div class="fwrap"><span class="flabel">Sincronizar Dinámica</span><button class="fbtn violet-btn" id="syncBtn" onclick="doSync()">🔄</button></div>
+</div>
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()">🤖</button>
+
+<!-- ─── CHAT BOX ───────────────────────────── -->
+<div class="chatbox" id="chatBox">
+  <div class="chat-h">
+    <div class="chat-av">🤖</div>
+    <div>
+      <div class="chat-nm">Agente VALE</div>
+      <div class="chat-st">Conectado · Dinámica Gerencial ●</div>
+    </div>
+    <button class="chat-x" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="msg bot">Hola, soy tu <strong>Agente Inteligente VALE</strong> del Hospital Regional de Duitama.<br><br>Consulta cualquiera de los <strong>10 dolores críticos</strong> del hospital — o escribe tu pregunta libremente.</div>
+  </div>
+  <div class="pain-section" id="painSec">
+    <div class="pain-label">Los 10 dolores críticos — pregúntame:</div>
+    <div class="pain-chips">
+      <div class="pchip" onclick="askPain(this)">💸 ¿Cuánto dinero en glosas hoy?</div>
+      <div class="pchip" onclick="askPain(this)">⏰ ¿Facturas que vencen mañana?</div>
+      <div class="pchip" onclick="askPain(this)">📋 ¿Expedientes sin soporte?</div>
+      <div class="pchip" onclick="askPain(this)">⛔ ¿Servicios fuera de contrato?</div>
+      <div class="pchip" onclick="askPain(this)">🔒 ¿Dinero represado sin radicar?</div>
+      <div class="pchip" onclick="askPain(this)">🚪 ¿Quién será rechazado hoy?</div>
+      <div class="pchip" onclick="askPain(this)">🤖 ¿Citas ciegas de Sofía?</div>
+      <div class="pchip" onclick="askPain(this)">🔎 ¿Por qué me glosaron este mes?</div>
+      <div class="pchip" onclick="askPain(this)">📦 ¿Paquete Nueva EPS listo?</div>
+      <div class="pchip" onclick="askPain(this)">🏥 ¿Salud financiera ahora mismo?</div>
+    </div>
+  </div>
+  <div class="chat-in">
+    <input type="text" id="chatIn" placeholder="Pregúntale a tus datos..." onkeypress="if(event.key==='Enter')sendChat()">
+    <button class="csend" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+// ─── CLOCK ───────────────────────────────────
+(function tick(){
+  const n=new Date();
+  document.getElementById('clk').textContent=n.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  document.getElementById('clkd').textContent=n.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+  setTimeout(tick,1000);
+})();
+
+// ─── TAB SWITCH ──────────────────────────────
+const TABS={
+  ejecutivo:{t:'Vista Ejecutiva',i:'📊'},
+  agenda:{t:'Agenda Semanal',i:'📅'},
+  verificacion:{t:'Verificación de Derechos',i:'🔍'},
+  auditoria:{t:'Auditoría Interna',i:'🛡️'},
+  facturacion:{t:'Facturación y Glosas',i:'💰'},
+  uci:{t:'UCI & Hospitalización',i:'🏥'},
+  flujo:{t:'Flujo Inteligente',i:'⚡'}
+};
+function goTab(id,el){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.sb-item').forEach(s=>s.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  el.classList.add('on');
+  const m=TABS[id];
+  document.getElementById('ticon').textContent=m.i;
+  document.getElementById('ttitle').textContent=m.t;
+  document.getElementById('ct').scrollTop=0;
+  animProg();
+}
+function animProg(){
+  document.querySelectorAll('.pf').forEach(el=>{
+    const w=el.style.width; el.style.width='0';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.width=w;}));
+  });
+}
+setTimeout(animProg,400);
+
+// ─── SYNC ────────────────────────────────────
+function doSync(){
+  const b=document.getElementById('syncBtn');
+  b.style.transform='rotate(0deg)';b.textContent='⏳';
+  let deg=0;
+  const iv=setInterval(()=>{deg+=12;b.style.transform=`rotate(${deg}deg)`;},30);
+  setTimeout(()=>{clearInterval(iv);b.textContent='✅';b.style.transform='none';setTimeout(()=>b.textContent='🔄',2000);},2500);
+}
+function pulseAlert(){
+  const b=document.getElementById('alertBtn');
+  b.style.animation='none';
+  b.style.transform='scale(1.25)';
+  setTimeout(()=>b.style.transform='',400);
+  alert('Alertas críticas:\n\n🔴 Exp. #0847 — vence en 1 día\n🔴 Exp. #0831 — contrato vencido\n⚠️ UCI al 78% — colapso proyectado\n⚠️ 7 autorizaciones pendientes\n⚠️ 3 servicios fuera de contrato');
+}
+
+// ─── CHAT ────────────────────────────────────
+let chatOpen=false;
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chatBox').classList.toggle('open',chatOpen);
+  if(chatOpen) setTimeout(()=>document.getElementById('chatIn').focus(),350);
+}
+function addMsg(txt,role){
+  const c=document.getElementById('chatMsgs');
+  const d=document.createElement('div');
+  d.className='msg '+role; d.innerHTML=txt; c.appendChild(d);
+  c.scrollTop=c.scrollHeight;
+}
+function showTyping(){
+  const c=document.getElementById('chatMsgs');
+  const d=document.createElement('div');
+  d.className='msg typing'; d.id='tdot';
+  d.innerHTML='<div class="tdots"><span></span><span></span><span></span></div>';
+  c.appendChild(d); c.scrollTop=c.scrollHeight; return d;
+}
+function askPain(el){
+  document.getElementById('chatIn').value=el.textContent.replace(/^[^ ]+ /,'');
+  document.getElementById('painSec').style.display='none';
+  sendChat();
+}
+function sendChat(){
+  const inp=document.getElementById('chatIn');
+  const txt=inp.value.trim(); if(!txt)return;
+  addMsg(txt,'user'); inp.value='';
+  const t=showTyping();
+  setTimeout(()=>{t.remove();addMsg(getReply(txt),'bot');},700+Math.random()*500);
+}
+
+// ─── THE 10 PAINS RESPONSE ENGINE ────────────
+function getReply(q){
+  const l=q.toLowerCase();
+
+  // DOLOR 1: Dinero en glosas / cuánto riesgo
+  if(l.match(/glosa|dinero.*riesgo|riesgo.*din|cuánto.*perd|perd.*cuánto|en riesgo.*hoy|cuánto.*glosa/)){
+    return `<strong>💸 DOLOR 1 — Riesgo financiero por glosas</strong><br><br>
+Hoy tienes <strong style="color:#E8455A">$18.4M en riesgo</strong> distribuidos en 12 facturas:<br><br>
+• <strong>#0847</strong> — Sin pantallazo SOAT → <strong style="color:#E8455A">$4.2M</strong><br>
+• <strong>#0831</strong> — Contrato Aliansalud vencido → <strong style="color:#E8455A">$3.8M</strong><br>
+• <strong>#0812</strong> — Código CUPS errado → <strong style="color:#E07B2A">$2.1M</strong><br>
+• <strong>#0798</strong> — Sin autorización médica → <strong style="color:#E07B2A">$1.9M</strong><br>
+• <strong>8 facturas más</strong> — $6.4M en observación<br><br>
+El Agente VALE está recuperando soportes para 7 de estas. Progreso: <strong>58%</strong>. Estimado: 2h 15min.`;
+  }
+
+  // DOLOR 2: Facturas que vencen
+  if(l.match(/venc|refutac|plazo|mañana.*factura|factura.*mañana|expir|5 días|cinco días/)){
+    return `<strong>⏰ DOLOR 2 — Facturas con ventana de refutación crítica</strong><br><br>
+<strong style="color:#E8455A">2 facturas vencen mañana:</strong><br><br>
+• <strong>Exp. #0847</strong> (María López — Ginecología)<br>
+  → Motivo glosa: sin pantallazo SOAT<br>
+  → Valor en riesgo: <strong style="color:#E8455A">$4.2M</strong><br>
+  → Acción: VALE recuperando soporte en background<br><br>
+• <strong>Exp. #0831</strong> (Sandra Ruiz — Dermatología)<br>
+  → Motivo: contrato Aliansalud vencido<br>
+  → Valor en riesgo: <strong style="color:#E8455A">$3.8M</strong><br>
+  → Acción: requiere intervención humana urgente<br><br>
+<strong style="color:#E07B2A">3 facturas más con ventana activa</strong> (3-5 días). Total en juego: <strong>$13.5M</strong>.`;
+  }
+
+  // DOLOR 3: Expedientes sin soporte
+  if(l.match(/expediente|sin soporte|sin pantallazo|falta soporte|no puede radicar|bloquead|bloqueado/)){
+    return `<strong>📋 DOLOR 3 — Expedientes que NO pueden radicarse hoy</strong><br><br>
+<strong style="color:#E8455A">7 expedientes bloqueados</strong> en este momento:<br><br>
+• <strong>#0847</strong> — Falta pantallazo SOAT (María L.) → <em>VALE recuperando</em><br>
+• <strong>#0831</strong> — Contrato vencido Aliansalud → <em>Requiere humano</em><br>
+• <strong>#0802 a #0808</strong> — Autorizaciones pendientes Nueva EPS (7 exped.)<br><br>
+<strong style="color:#E07B2A">20 expedientes con alerta</strong> (no bloqueados pero con observación):<br>
+→ 3 sin firma médico tratante (resonancias)<br>
+→ 4 con copagos sin cobrar<br>
+→ 3 servicios prestados fuera de contrato<br><br>
+Total en riesgo si se radican tal como están: <strong style="color:#E8455A">$18.4M</strong>.`;
+  }
+
+  // DOLOR 4: Servicios fuera de contrato
+  if(l.match(/fuera de contrato|contrato vencido|sin contrato|contrato.*eps|servicio.*contrato|contrato.*servicio|cobertura/)){
+    return `<strong>⛔ DOLOR 4 — Servicios prestados fuera de contrato EPS</strong><br><br>
+<strong style="color:#E8455A">3 servicios detectados fuera de contrato hoy:</strong><br><br>
+• <strong>Dermatología — Aliansalud</strong><br>
+  → Contrato venció el 31 de enero 2025<br>
+  → 2 atenciones prestadas desde el vencimiento<br>
+  → Valor en glosa total: <strong style="color:#E8455A">$3.8M</strong><br><br>
+• <strong>Resonancia Magnética — Nueva EPS</strong><br>
+  → Servicio no paramétrico en contrato vigente<br>
+  → 1 procedimiento ya prestado<br>
+  → Valor: <strong style="color:#E07B2A">$2.1M</strong><br><br>
+• <strong>Terapia Ocupacional — Famisanar</strong><br>
+  → Pendiente renovación desde hace 8 días<br>
+  → 1 sesión en riesgo<br><br>
+<strong>Recomendación:</strong> Activar validación de contratos en el Agente de Facturación VALE para bloquear agendamiento cuando el servicio no esté contratado.`;
+  }
+
+  // DOLOR 5: Dinero represado sin radicar
+  if(l.match(/represad|sin radicar|no radicad|cartera|cuánto.*sin radic|cuántos días|días sin radic|flujo de caja/)){
+    return `<strong>🔒 DOLOR 5 — Dinero represado sin radicar</strong><br><br>
+Tienes <strong style="color:#E07B2A">$7M facturados pero aún sin radicar</strong>:<br><br>
+• <strong>$4.2M</strong> — Bloqueados por soportes incompletos (7 expedientes)<br>
+• <strong>$2.8M</strong> — En revisión de auditoría pre-radicación (20 expedientes)<br><br>
+<strong>Días promedio sin radicar por EPS:</strong><br>
+→ Nueva EPS: 4 días promedio<br>
+→ Aliansalud: <strong style="color:#E8455A">14 días</strong> (crítico — 2 facturas en límite)<br>
+→ Famisanar: 6 días<br>
+→ Sanitas: 3 días<br><br>
+Si no se actúa hoy, <strong style="color:#E8455A">$3.8M adicionales</strong> superarán el límite de 21 días y no podrán radicarse. El agente puede iniciar radicación automática para los 221 expedientes aprobados ahora mismo.`;
+  }
+
+  // DOLOR 6: Quién será rechazado hoy en ventanilla
+  if(l.match(/rechaz|ventan|llegar.*hoy|hoy.*llegar|cita.*hoy|paciente.*hoy|quién llega|quién viene|próximas horas/)){
+    return `<strong>🚪 DOLOR 6 — Pacientes que serán rechazados HOY en ventanilla</strong><br><br>
+De las citas para las próximas 3 horas, <strong style="color:#E8455A">4 pacientes tienen derechos inactivos</strong>:<br><br>
+• <strong>10:30 am</strong> — Roberto Castillo (Ortopedia)<br>
+  → EPS: Aliansalud — contrato vencido<br>
+  → Aún tiene 2 horas para ser notificado<br><br>
+• <strong>11:00 am</strong> — Ana Vargas (Oftalmología)<br>
+  → EPS: Nueva EPS — suspendida por mora<br>
+  → Puede regularizar en portal en 20 min<br><br>
+• <strong>11:30 am</strong> — Felipe Roa (Urología)<br>
+  → SOAT vencido — cobertura expiró<br><br>
+• <strong>14:00 am</strong> — Bertha Ospina (Dermatología)<br>
+  → Sofía la agendó sin verificar ADRES<br><br>
+<strong>¿Autorizo al Agente VALE para notificarlos vía WhatsApp ahora?</strong> Esto recupera 4 cupos clínicos y evita $2.8M en atenciones no facturables.`;
+  }
+
+  // DOLOR 7: Citas ciegas de Sofía
+  if(l.match(/sofía|sofia|chatbot|cieg|sin verif|citas.*verif|verif.*citas|agendó sin|bot.*agenda/)){
+    return `<strong>🤖 DOLOR 7 — Citas agendadas por Sofía sin verificar derechos</strong><br><br>
+Hoy Sofía agendó <strong style="color:#E8455A">162 citas</strong> sin consultar ningún portal EPS:<br><br>
+→ <strong>Nueva EPS:</strong> 61 citas ciegas (37.7%)<br>
+→ <strong>Sanitas:</strong> 36 citas ciegas (22.2%)<br>
+→ <strong>Famisanar:</strong> 29 citas ciegas (17.9%)<br>
+→ <strong>SOAT y otros:</strong> 36 citas ciegas (22.2%)<br><br>
+<strong>Proyección de rechazos en ventanilla:</strong><br>
+Con tasa histórica de 14.8% de derechos inactivos: <strong style="color:#E8455A">~24 rechazos esperados hoy</strong><br><br>
+Pérdida estimada: <strong style="color:#E8455A">$16.8M</strong> en cupos no facturables este mes si no se corrige.<br><br>
+El Agente VALE ya verificó 320 citas en <strong>&lt;3 segundos cada una</strong>. ¿Arranco verificación de las 162 restantes?`;
+  }
+
+  // DOLOR 8: Por qué me glosaron
+  if(l.match(/por qué.*glos|motivo.*glos|razón.*glos|glos.*motivo|glos.*razón|patrón.*glos|glosando este mes|glosaron este/)){
+    return `<strong>🔎 DOLOR 8 — Análisis de motivos de glosa este mes</strong><br><br>
+De los <strong>$18.4M en glosas activas</strong>, el desglose por causa es:<br><br>
+<strong style="color:#E8455A">1. Falta de pantallazos de vigencia EPS</strong> → 9 casos → $8.2M (44.6%)<br>
+→ Origen: citas agendadas por Sofía sin verificar<br>
+→ <em>Solución: Agente VALE automatiza captura</em><br><br>
+<strong style="color:#E07B2A">2. Contratos vencidos / servicios no parametrizados</strong> → 3 casos → $5.9M (32%)<br>
+→ Origen: equipo no verifica contratos antes de atender<br>
+→ <em>Solución: Agente Facturación cruza contratos en tiempo real</em><br><br>
+<strong style="color:#7C5CBF">3. Códigos CUPS incorrectos</strong> → 2 casos → $2.1M (11.4%)<br>
+→ Origen: doble digitación manual genera errores tipográficos<br><br>
+<strong>4. Sin autorización previa</strong> → 2 casos → $1.9M (10.3%)<br><br>
+<strong>Patrón crítico:</strong> El <strong style="color:#E8455A">76.6% de las glosas</strong> son por causas 100% evitables con automatización VALE.`;
+  }
+
+  // DOLOR 9: Paquete Nueva EPS
+  if(l.match(/nueva eps|paquete.*eps|eps.*paquete|listo.*radic|radicar.*nueva|completo.*factura|factura.*completo/)){
+    return `<strong>📦 DOLOR 9 — Estado del paquete Nueva EPS para radicación</strong><br><br>
+De <strong>$45.6M facturados a Nueva EPS este mes:</strong><br><br>
+<strong style="color:#00A87A">✅ Listos para radicar: $43.7M (95.8%)</strong><br>
+→ 182 facturas con soportes completos<br>
+→ Pantallazos adjuntos, códigos validados, autorizaciones OK<br><br>
+<strong style="color:#E07B2A">⚠️ En revisión VALE: $1.2M</strong><br>
+→ 4 facturas en auditoría pre-radicación<br>
+→ Estimado listo: 6 horas<br><br>
+<strong style="color:#E8455A">🚫 Bloqueadas: $0.7M (3 facturas)</strong><br>
+→ 1 sin pantallazo de vigencia (Exp. #0847)<br>
+→ 2 con autorización pendiente EPS<br><br>
+<strong>Radicación limpia Nueva EPS hoy: 95.8%</strong> — por encima del promedio histórico (88%). El Agente Auditor (Vero) interceptó 11 errores antes de que llegaran al auditor de la EPS.`;
+  }
+
+  // DOLOR 10: Salud financiera general
+  if(l.match(/salud financiera|cómo estamos|estado general|resumen.*hospital|hospital.*resumen|panorama|cuadro general|semáforo|kpi|indicador/)){
+    return `<strong>🏥 DOLOR 10 — Salud financiera del Hospital Regional de Duitama</strong><br><br>
+<strong>FINANCIERO:</strong><br>
+→ Facturado: <strong style="color:#00A87A">$120M</strong> (▲ 8% vs mes anterior)<br>
+→ Radicado: <strong style="color:#00A87A">$113M</strong> (94.2%)<br>
+→ Recaudado: <strong style="color:#D4900A">$87M</strong> (72.5%)<br>
+→ Glosas activas: <strong style="color:#E8455A">$18.4M</strong> — 12 facturas<br><br>
+<strong>OPERATIVO:</strong><br>
+→ Citas hoy: <strong>482</strong> — 66.4% verificadas, 33.6% en riesgo<br>
+→ UCI: <strong style="color:#E8455A">78%</strong> ocupación — alerta activa<br>
+→ Hospitalización: <strong style="color:#E07B2A">63%</strong> ocupación<br><br>
+<strong>SEMÁFORO GENERAL:</strong><br>
+🟡 Operativo: AMARILLO — 162 citas sin verificar<br>
+🔴 Glosas: ROJO — 2 facturas vencen mañana<br>
+🟢 Calidad documental: VERDE — 94% aprobado<br>
+🔴 UCI: ROJO — riesgo de colapso a las 14:30<br><br>
+<em>Este reporte habría tomado 3-5 días en Excel. VALE lo generó en 0.3 segundos.</em>`;
+  }
+
+  // DEFAULT
+  return `He consultado Dinámica Gerencial en tiempo real.<br><br>Puedo responderte cualquiera de los <strong>10 dolores críticos</strong> del hospital. Usa los chips de arriba o pregunta sobre:<br><br>💸 Glosas · ⏰ Vencimientos · 📋 Soportes · ⛔ Contratos · 🔒 Cartera · 🚪 Rechazos · 🤖 Sofía · 🔎 Análisis glosas · 📦 Nueva EPS · 🏥 Salud financiera`;
+}
+</script>
+<style>
+.pdf-menu {
+  background: var(--paper2);
+  border: 1px solid var(--card-b);
+  border-radius: 16px;
+  padding: 10px 8px;
+  box-shadow: 0 12px 40px rgba(10,31,20,0.18);
+  min-width: 230px;
+  animation: fadein 0.25s ease;
+}
+.pdf-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 10px;
+  cursor: pointer; transition: background 0.18s;
+  font-size: 13px; font-weight: 600; color: var(--ink2);
+}
+.pdf-item:hover { background: var(--paper); color: var(--ink); }
+.pdf-item .pi-ico { font-size: 17px; flex-shrink: 0; }
+.pdf-item .pi-sub { font-size: 11px; font-weight: 400; color: var(--ink3); display: block; margin-top: 1px; }
+.pdf-divider { height: 1px; background: var(--card-b); margin: 4px 8px; }
+.pdf-generating {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px; font-size: 12px; color: var(--emerald);
+  font-weight: 600;
+}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+// ─── PDF MENU ────────────────────────────────────────────────────────
+const PDF_MODULES = [
+  { id: 'all',          icon: '📊', label: 'Informe Completo',         sub: 'Todos los módulos — Vista completa' },
+  { id: 'ejecutivo',    icon: '🏢', label: 'Vista Ejecutiva',          sub: 'KPIs · Comparativo Sofía vs VALE' },
+  { id: 'agenda',       icon: '📅', label: 'Agenda Semanal',           sub: 'Confirmaciones · Cancelaciones' },
+  { id: 'verificacion', icon: '🔍', label: 'Verificación de Derechos', sub: 'Monitor EPS en tiempo real' },
+  { id: 'auditoria',    icon: '🛡️', label: 'Auditoría Interna',        sub: 'Checklist · Expedientes bloqueados' },
+  { id: 'facturacion',  icon: '💰', label: 'Facturación y Glosas',     sub: 'Plazos · Detalle de glosas activas' },
+  { id: 'uci',          icon: '🏥', label: 'UCI & Hospitalización',    sub: 'Alertas predictivas · Mapa camas' },
+];
+
+let pdfMenuOpen = false;
+
+function togglePdfMenu() {
+  pdfMenuOpen = !pdfMenuOpen;
+  const wrap = document.getElementById('pdfMenuWrap');
+  if (pdfMenuOpen) {
+    wrap.style.display = 'flex';
+    buildPdfMenu();
+  } else {
+    wrap.style.display = 'none';
+  }
+}
+
+function buildPdfMenu() {
+  const menu = document.getElementById('pdfMenu');
+  menu.innerHTML = '';
+  PDF_MODULES.forEach(m => {
+    const item = document.createElement('div');
+    item.className = 'pdf-item';
+    item.innerHTML = `<span class="pi-ico">${m.icon}</span><span>${m.label}<span class="pi-sub">${m.sub}</span></span>`;
+    item.onclick = () => { pdfMenuOpen = false; document.getElementById('pdfMenuWrap').style.display = 'none'; generatePDF(m.id, m.label); };
+    menu.appendChild(item);
+    if (m.id === 'all') { const d = document.createElement('div'); d.className = 'pdf-divider'; menu.appendChild(d); }
+  });
+}
+
+document.addEventListener('click', (e) => {
+  if (pdfMenuOpen && !document.getElementById('pdfMenuWrap').contains(e.target) && !document.getElementById('pdfMainBtn').contains(e.target)) {
+    pdfMenuOpen = false;
+    document.getElementById('pdfMenuWrap').style.display = 'none';
+  }
+});
+
+// ─── PDF GENERATION ENGINE ────────────────────────────────────────────
+function generatePDF(moduleId, moduleLabel) {
+  const btn = document.getElementById('pdfMainBtn');
+  const orig = btn.textContent;
+  btn.textContent = '⏳'; btn.style.opacity = '0.7';
+
+  setTimeout(() => {
+    try {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const W = 210; const H = 297;
+      const ML = 18; const MR = 18; const CW = W - ML - MR;
+      const today = new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      function addHeader(title, pageNum) {
+        doc.setFillColor(10, 31, 20);
+        doc.rect(0, 0, W, 13, 'F');
+        doc.setFillColor(0, 168, 122);
+        doc.rect(0, 0, 4, 13, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(9); doc.setFont('helvetica', 'bold');
+        doc.text('VALE', 8, 8.5);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+        doc.setTextColor(157, 191, 173);
+        doc.text('|  Ecosistema de IA — Hospital Regional de Duitama', 22, 8.5);
+        doc.setTextColor(92, 125, 106);
+        doc.text(`Pag. ${pageNum}`, W - ML, 8.5, { align: 'right' });
+        // Footer
+        doc.setFillColor(232, 237, 230);
+        doc.rect(0, H - 9, W, 9, 'F');
+        doc.setFillColor(0, 168, 122);
+        doc.rect(0, H - 9, W, 1, 'F');
+        doc.setTextColor(92, 125, 106); doc.setFontSize(7); doc.setFont('helvetica', 'normal');
+        doc.text('Hospital Regional de Duitama  ·  Generado por Ecosistema VALE  ·  ' + today, ML, H - 3.5);
+        doc.text('Documento confidencial', W - ML, H - 3.5, { align: 'right' });
+      }
+
+      function sectionPill(text, x, y, color) {
+        const [r,g,b] = color;
+        doc.setFillColor(r,g,b); doc.roundedRect(x, y, text.length * 1.9 + 12, 7, 2, 2, 'F');
+        doc.setTextColor(255,255,255); doc.setFontSize(7); doc.setFont('helvetica','bold');
+        doc.text(text, x + 6, y + 4.8);
+        return y + 10;
+      }
+
+      function h1(text, x, y) {
+        doc.setTextColor(10,31,20); doc.setFontSize(16); doc.setFont('helvetica','bold');
+        doc.text(text, x, y);
+        doc.setDrawColor(0,168,122); doc.setLineWidth(0.8);
+        doc.line(x, y + 2, x + CW, y + 2);
+        return y + 8;
+      }
+
+      function body(text, x, y, w, size=9.5, color=[43,77,56]) {
+        doc.setTextColor(...color); doc.setFontSize(size); doc.setFont('helvetica','normal');
+        const lines = doc.splitTextToSize(text, w);
+        doc.text(lines, x, y);
+        return y + lines.length * (size * 0.42);
+      }
+
+      function kpiStrip(items, y) {
+        const cw = CW / items.length;
+        items.forEach((item, i) => {
+          const x = ML + i * cw;
+          doc.setFillColor(245, 247, 243);
+          doc.rect(x, y, cw - 1, 18, 'F');
+          doc.setTextColor(...item.color); doc.setFontSize(14); doc.setFont('helvetica','bold');
+          doc.text(item.value, x + cw/2, y + 9, { align: 'center' });
+          doc.setTextColor(92,125,106); doc.setFontSize(7); doc.setFont('helvetica','normal');
+          doc.text(item.label, x + cw/2, y + 14.5, { align: 'center' });
+        });
+        return y + 22;
+      }
+
+      let page = 1;
+
+      // ── MODULE DATA ──────────────────────────────────────────────────
+      const DATA = {
+        ejecutivo: {
+          title: 'Vista Ejecutiva',
+          kpis: [
+            { value: '482', label: 'Citas Hoy', color: [0,168,122] },
+            { value: '320', label: 'Verificadas IA', color: [0,168,122] },
+            { value: '162', label: 'Sin Verificar', color: [232,69,90] },
+            { value: '$18.4M', label: 'Riesgo Glosa', color: [208,144,10] },
+            { value: '97.4%', label: 'Efectividad VALE', color: [0,168,122] },
+          ],
+          table: {
+            head: [['Indicador', 'Chatbot Sofía', 'Ecosistema VALE']],
+            body: [
+              ['Agendamiento de citas', '✓ Sí', '✓ Sí'],
+              ['Verificación derechos EPS', '✗ Ciego — sin consulta', '✓ Tiempo real (<3 seg)'],
+              ['Pantallazo soporte', '✗ Manual — 4 min', '✓ Automático'],
+              ['Carga a Dinámica Gerencial', '✗ Lento / manual', '✓ API directa'],
+              ['Auditoría pre-radicación', '✗ No existe', '✓ Agente Vero (IA)'],
+              ['Dashboard tiempo real', '✗ No', '✓ Sí'],
+            ]
+          },
+          alerts: [
+            { text: '162 citas agendadas sin verificar derechos EPS hoy (Sofía)', color: [232,69,90] },
+            { text: 'Exp. #0847 y #0831 vencen su plazo de refutación en 1 y 2 días', color: [232,69,90] },
+            { text: 'Agente VALE procesó 320 verificaciones automáticas hoy', color: [0,168,122] },
+          ]
+        },
+        agenda: {
+          title: 'Agenda Semanal',
+          kpis: [
+            { value: '187', label: 'Total Semana', color: [0,168,122] },
+            { value: '142', label: 'Confirmadas', color: [0,168,122] },
+            { value: '23', label: 'Canceladas', color: [232,69,90] },
+            { value: '22', label: 'Reprogramadas', color: [224,123,42] },
+            { value: '75.9%', label: 'Tasa Confirmación', color: [0,168,122] },
+          ],
+          table: {
+            head: [['Paciente', 'Especialidad', 'Fecha', 'Canal', 'Estado']],
+            body: [
+              ['Jenny Moreno', 'Medicina General', 'Lun 08:00', 'WhatsApp', 'Confirmada'],
+              ['Carlos Martínez', 'Cardiología', 'Lun 10:30', 'VALE App', 'Confirmada'],
+              ['María López', 'Ginecología', 'Mar 09:00', 'Sofía Bot', 'Cancelada'],
+              ['Luis Gómez', 'Ortopedia', 'Mar 10:00', 'Call Center', 'Reprogramada'],
+              ['Rosa Pineda', 'Pediatría', 'Mié 08:30', 'WhatsApp', 'Confirmada'],
+              ['Sandra Ruiz', 'Dermatología', 'Jue→Vie', 'Sofía Bot', 'Reprogramada'],
+              ['Julio Torres', 'Urología', 'Vie 10:00', 'VALE App', 'Confirmada'],
+              ['Ana Vargas', 'Oftalmología', 'Vie 15:30', 'WhatsApp', 'Cancelada'],
+            ]
+          },
+          alerts: [
+            { text: 'Principal motivo cancelación: derechos EPS inactivos (9 casos — evitable con VALE)', color: [232,69,90] },
+            { text: 'Inasistencia del paciente: 7 casos — reducible con recordatorios automáticos', color: [224,123,42] },
+            { text: 'Recuperar 9 cupos/semana = +$12.6M adicionales en facturación mensual', color: [0,168,122] },
+          ]
+        },
+        verificacion: {
+          title: 'Verificación de Derechos',
+          kpis: [
+            { value: '320', label: 'Verificadas Hoy', color: [0,168,122] },
+            { value: '18', label: 'En Proceso', color: [224,123,42] },
+            { value: '24', label: 'Sin Derechos', color: [232,69,90] },
+            { value: '<3 seg', label: 'Tiempo VALE', color: [0,168,122] },
+            { value: '4 min', label: 'Tiempo Manual', color: [232,69,90] },
+          ],
+          table: {
+            head: [['Paciente', 'EPS / Entidad', 'Estado Derechos', 'Soporte', 'Tiempo']],
+            body: [
+              ['Jenny Moreno', 'Nueva EPS (Subsidiado)', 'Activo', 'PDF adjunto', '2.1 s'],
+              ['Carlos Martínez', 'Sanitas', 'Verificando...', 'Pendiente', '1.4 s'],
+              ['María López', 'SOAT Liberty', 'Sin derechos', 'Alerta enviada', '2.8 s'],
+              ['Luis Gómez', 'Nueva EPS (Contributivo)', 'Activo', 'PDF adjunto', '1.9 s'],
+              ['Sandra Ruiz', 'Aliansalud', 'Contrato vencido', 'Bloqueada', '2.0 s'],
+              ['Julio Torres', 'Compensar', 'Activo', 'PDF adjunto', '1.7 s'],
+            ]
+          },
+          alerts: [
+            { text: '24 pacientes con derechos inactivos detectados — alertas generadas automáticamente', color: [232,69,90] },
+            { text: '18 verificaciones en proceso — portales EPS con latencia alta', color: [224,123,42] },
+            { text: '320 verificaciones completadas automáticamente — sin intervención humana', color: [0,168,122] },
+          ]
+        },
+        auditoria: {
+          title: 'Auditoría Interna Pre-Radicación',
+          kpis: [
+            { value: '248', label: 'Revisados Hoy', color: [0,168,122] },
+            { value: '221', label: 'Aprobados', color: [0,168,122] },
+            { value: '20', label: 'Con Alertas', color: [224,123,42] },
+            { value: '7', label: 'Bloqueados', color: [232,69,90] },
+            { value: '94%', label: 'Calidad Documental', color: [0,168,122] },
+          ],
+          table: {
+            head: [['Criterio Checklist', 'Estado', 'Observación']],
+            body: [
+              ['Pantallazos de vigencia EPS', '✓ OK', '320 de 320 con soporte PDF'],
+              ['Códigos CUPS por especialidad', '✓ OK', 'Parametrización aplicada'],
+              ['Autorizaciones médicas', '⚠ 7 pendientes', 'Respuesta Nueva EPS 48h'],
+              ['Firmas médico tratante', '⚠ 3 casos', 'Resonancias sin firma digital'],
+              ['Copagos y cuotas moderadoras', '✗ 4 casos', 'Saldo pendiente de cobro'],
+              ['Plazo 21 días (Res. 2275)', '✓ OK', '97.6% radicado en tiempo'],
+              ['Servicios dentro de contrato', '✗ 3 casos', 'Fuera de contrato Nueva EPS'],
+              ['Diagnóstico CIE-10 coherente', '✓ OK', 'Validación cruzada OK'],
+            ]
+          },
+          alerts: [
+            { text: 'Exp. #0847 bloqueado — sin pantallazo SOAT. VALE recuperando soporte en background.', color: [232,69,90] },
+            { text: 'Exp. #0831 bloqueado — contrato Aliansalud vencido. Requiere intervención humana.', color: [232,69,90] },
+            { text: 'Expedientes #0802 a #0808 — autorizaciones pendientes. Plazo: 48 horas.', color: [224,123,42] },
+          ]
+        },
+        facturacion: {
+          title: 'Facturación y Control de Glosas',
+          kpis: [
+            { value: '$120M', label: 'Facturado Total', color: [0,168,122] },
+            { value: '$113M', label: 'Radicado (94.2%)', color: [0,168,122] },
+            { value: '$87M', label: 'Recaudado', color: [208,144,10] },
+            { value: '$18.4M', label: 'Glosas Activas', color: [232,69,90] },
+            { value: '2', label: 'Vencen Mañana', color: [232,69,90] },
+          ],
+          table: {
+            head: [['Expediente', 'Motivo Glosa', 'Valor', 'Plazo', 'Estado']],
+            body: [
+              ['#0847', 'Sin pantallazo vigencia', '$4.2M', '1 día ⚠', 'VALE recuperando'],
+              ['#0831', 'Contrato EPS vencido', '$3.8M', '2 días ⚠', 'Bloqueado'],
+              ['#0812', 'Código CUPS incorrecto', '$2.1M', '3 días', 'En revisión'],
+              ['#0798', 'Sin autorización médica', '$1.9M', '4 días', 'En revisión'],
+              ['#0751', 'Sin firma médico tratante', '$1.5M', '5 días', 'Refutado ✓'],
+            ]
+          },
+          alerts: [
+            { text: 'URGENTE: Exp. #0847 ($4.2M) y #0831 ($3.8M) vencen en 1 y 2 días — acción inmediata', color: [232,69,90] },
+            { text: 'VALE recuperando soportes para 7 glosas en background — progreso 58%', color: [224,123,42] },
+            { text: 'Radicación Nueva EPS: 96% en plazo / Aliansalud: 78% — requiere atención', color: [224,123,42] },
+          ]
+        },
+        uci: {
+          title: 'UCI & Hospitalización',
+          kpis: [
+            { value: '78%', label: 'Ocupación UCI', color: [232,69,90] },
+            { value: '16/20', label: 'Camas Ocupadas', color: [232,69,90] },
+            { value: '63%', label: 'Hospitalización', color: [224,123,42] },
+            { value: '4.2', label: 'Giro Camas (días)', color: [0,168,122] },
+            { value: '3', label: 'Altas Próximas', color: [224,123,42] },
+          ],
+          table: {
+            head: [['Servicio', 'Atenciones (30 días)', 'Tendencia', 'Alerta']],
+            body: [
+              ['Consulta Externa', '1,248 atenciones', '▲ +8%', 'Normal'],
+              ['Urgencias', '847 atenciones', '▲ +12%', 'Monitorear'],
+              ['Hospitalización', '412 ingresos', '= Estable', 'Normal'],
+              ['UCI', '89 ingresos', '▲ +15%', '🔴 CRÍTICO'],
+              ['Cirugía', '134 procedimientos', '▲ +5%', 'Normal'],
+            ]
+          },
+          alerts: [
+            { text: 'CRÍTICO: UCI al 78%. Si tendencia continúa (+2 pac/hora), colapso proyectado a las 14:30.', color: [232,69,90] },
+            { text: 'Camas 04, 11, 16 con alta próxima — pendiente aval Dr. Pertuz para liberar cupos.', color: [224,123,42] },
+            { text: 'Stock de insumos UCI: adecuado para 72 horas. Sin alertas de abastecimiento.', color: [0,168,122] },
+          ]
+        }
+      };
+
+      function buildModule(modId, modLabel, pageNum) {
+        addHeader(modLabel, pageNum);
+        let y = 18;
+
+        y = sectionPill(modLabel.toUpperCase(), ML, y, [10,31,20]);
+        doc.setTextColor(10,31,20); doc.setFontSize(14); doc.setFont('helvetica','bold');
+        doc.text(modLabel, ML, y + 2); y += 8;
+        doc.setDrawColor(0,168,122); doc.setLineWidth(0.6);
+        doc.line(ML, y, ML + CW, y); y += 6;
+
+        const d = DATA[modId];
+        if (d.kpis) { y = kpiStrip(d.kpis, y); }
+
+        if (d.table) {
+          doc.autoTable({
+            startY: y + 2,
+            head: d.table.head,
+            body: d.table.body,
+            margin: { left: ML, right: MR },
+            styles: { fontSize: 8.5, cellPadding: 3.5, textColor: [43,77,56] },
+            headStyles: { fillColor: [10,31,20], textColor: [255,255,255], fontStyle: 'bold', fontSize: 8.5 },
+            alternateRowStyles: { fillColor: [245,247,243] },
+            tableLineColor: [221,232,226], tableLineWidth: 0.3,
+          });
+          y = doc.lastAutoTable.finalY + 8;
+        }
+
+        y += 2;
+        d.alerts.forEach(alert => {
+          const [r,g,b] = alert.color;
+          const isRed = r > 200 && g < 100;
+          const isGreen = g > 150 && r < 50;
+          const bg = isRed ? [254,240,240] : isGreen ? [240,250,245] : [255,248,236];
+          doc.setFillColor(...bg);
+          const textLines = doc.splitTextToSize(alert.text, CW - 16);
+          const boxH = textLines.length * 4 + 8;
+          doc.roundedRect(ML, y, CW, boxH, 2, 2, 'F');
+          doc.setDrawColor(r,g,b); doc.setLineWidth(0.5);
+          doc.line(ML, y, ML, y + boxH);
+          doc.setTextColor(r > 100 ? Math.floor(r*0.6) : r, Math.floor(g*0.6), Math.floor(b*0.6));
+          doc.setFontSize(8.5); doc.setFont('helvetica','bold');
+          doc.text(textLines, ML + 6, y + 5.5);
+          y += boxH + 4;
+        });
+
+        // Generated at
+        doc.setTextColor(92,125,106); doc.setFontSize(7.5); doc.setFont('helvetica','italic');
+        doc.text(`Generado por Agente VALE el ${today} — Datos en tiempo real desde Dinámica Gerencial`, ML, H - 13);
+      }
+
+      // ── GENERATE SELECTED PDF ─────────────────────────────────────────
+      if (moduleId === 'all') {
+        // Cover page
+        addHeader('Informe Completo VALE', page);
+        let y = 18;
+        doc.setFillColor(0,168,122); doc.rect(ML, y, 3, 50, 'F'); y += 4;
+        doc.setTextColor(0,168,122); doc.setFontSize(36); doc.setFont('helvetica','bold');
+        doc.text('VALE', ML + 8, y + 14); y += 18;
+        doc.setTextColor(10,31,20); doc.setFontSize(16); doc.setFont('helvetica','bold');
+        doc.text('Ecosistema de Inteligencia Artificial', ML + 8, y + 8); y += 14;
+        doc.setTextColor(43,77,56); doc.setFontSize(11); doc.setFont('helvetica','normal');
+        doc.text('Hospital Regional de Duitama — Boyacá', ML + 8, y + 2); y += 14;
+        doc.setDrawColor(0,168,122); doc.setLineWidth(1); doc.line(ML,y,ML+CW,y); y += 8;
+        doc.setTextColor(43,77,56); doc.setFontSize(10); doc.setFont('helvetica','bold');
+        doc.text('Informe de Módulos Operativos — Todos los sistemas', ML, y); y += 6;
+        doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(92,125,106);
+        doc.text(`Generado el ${today} — Dashboard VALE en tiempo real`, ML, y); y += 14;
+        y = kpiStrip([
+          { value: '$120M', label: 'Facturado', color: [0,168,122] },
+          { value: '482', label: 'Citas hoy', color: [0,168,122] },
+          { value: '$18.4M', label: 'Glosas activas', color: [232,69,90] },
+          { value: '78%', label: 'UCI', color: [232,69,90] },
+          { value: '97.4%', label: 'Efectividad VALE', color: [0,168,122] },
+        ], y);
+        y += 6;
+        doc.setTextColor(10,31,20); doc.setFontSize(10); doc.setFont('helvetica','bold');
+        doc.text('Índice de módulos incluidos:', ML, y); y += 6;
+        PDF_MODULES.filter(m => m.id !== 'all').forEach((m, i) => {
+          doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(43,77,56);
+          doc.text(`${i+1}. ${m.icon}  ${m.label} — ${m.sub}`, ML + 4, y); y += 6;
+        });
+
+        // Each module
+        PDF_MODULES.filter(m => m.id !== 'all').forEach(m => {
+          doc.addPage(); page++;
+          buildModule(m.id, m.label, page);
+        });
+
+      } else {
+        buildModule(moduleId, moduleLabel, page);
+      }
+
+      const filename = `VALE_${moduleId}_${new Date().toISOString().slice(0,10)}.pdf`;
+      doc.save(filename);
+
+    } catch(err) {
+      console.error('PDF error:', err);
+      alert('Error generando PDF: ' + err.message);
+    }
+
+    btn.textContent = orig; btn.style.opacity = '1';
+  }, 200);
+}
+</script>
+
+</body>
+</html>
